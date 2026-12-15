@@ -308,6 +308,7 @@
         <a href="#poster-promo" class="hover:text-petro-green transition-colors">Promo MCU 2026</a>
         <a href="#rekomendasi" class="hover:text-petro-green transition-colors">Bantu Pilih</a>
         <a href="#katalog" class="hover:text-petro-green transition-colors">Katalog Paket</a>
+        <a href="#info-lab" class="hover:text-petro-green transition-colors">Info Lab</a>
         <a href="#pendaftaran" class="hover:text-petro-green transition-colors">Daftar WA</a>
         <a href="#persiapan-faq" class="hover:text-petro-green transition-colors">Persiapan &amp; FAQ</a>
       </nav>
@@ -329,6 +330,7 @@
       <a href="#poster-promo" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-petro-ink hover:bg-petro-greenTint hover:text-petro-green">Promo MCU 2026</a>
       <a href="#rekomendasi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-petro-ink hover:bg-petro-greenTint hover:text-petro-green">Bantu Pilih Paket</a>
       <a href="#katalog" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-petro-ink hover:bg-petro-greenTint hover:text-petro-green">Katalog 35 Paket</a>
+      <a href="#info-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-petro-ink hover:bg-petro-greenTint hover:text-petro-green">Info Tes Lab</a>
       <a href="#pendaftaran" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-petro-ink hover:bg-petro-greenTint hover:text-petro-green">Daftar via WhatsApp</a>
       <a href="#persiapan-faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-petro-ink hover:bg-petro-greenTint hover:text-petro-green">Persiapan &amp; FAQ</a>
     </div>
@@ -672,7 +674,51 @@
       </div>
     </section>
 
-    <!-- ==================== 6. PENDAFTARAN CEPAT WHATSAPP & JAM PELAYANAN ==================== -->
+    <!-- ==================== 6. INFO TES LABORATORIUM ==================== -->
+    <section id="info-lab" class="py-14 sm:py-16 bg-white border-b border-petro-border scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-7 reveal">
+          <p class="text-xs font-bold uppercase tracking-wider text-petro-green">Edukasi Pemeriksaan Laboratorium</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-petro-ink tracking-tight mt-1">
+            Info Tes Lab: Apa Itu &amp; Persiapannya
+          </h2>
+          <p class="text-sm sm:text-base text-petro-muted mt-2">
+            Penjelasan singkat tiap jenis tes yang ada di paket promo, dari darah lengkap sampai SGOT/SGPT dan ureum. Tanda pada persiapan membantu kamu tahu tes mana yang perlu puasa atau persiapan khusus.
+          </p>
+        </div>
+
+        <div class="max-w-xl mb-4 reveal">
+          <label class="sr-only" for="labSearch">Cari tes laboratorium</label>
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="labSearch" type="search" placeholder="Cari tes (misal: SGOT, ureum, kolesterol, HbA1c)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-petro-surface border border-petro-border text-sm text-petro-ink focus:outline-none focus:ring-2 focus:ring-petro-green/30 focus:border-petro-green" />
+          </div>
+        </div>
+
+        <div class="mb-5 reveal">
+          <p class="text-xs font-bold text-petro-ink mb-2">Keterangan tanda persiapan:</p>
+          <div id="labLegend" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <p id="labCountLabel" class="text-xs sm:text-sm font-semibold text-petro-muted mb-5">Memuat info tes lab...</p>
+
+        <div id="labGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="labEmptyState" class="hidden text-center py-12 px-4 rounded-2xl bg-petro-surface border border-dashed border-petro-border">
+          <p class="text-base font-bold text-petro-ink">Tes lab tidak ditemukan</p>
+          <p class="text-sm text-petro-muted mt-1">Coba kata kunci lain, misalnya nama singkat seperti SGPT atau HbA1c.</p>
+          <button type="button" onclick="resetLabSearch()" class="mt-4 px-4 py-2 rounded-xl bg-petro-green text-white text-xs font-semibold hover:bg-petro-greenHover transition-colors">
+            Tampilkan Semua Tes
+          </button>
+        </div>
+
+        <p class="text-xs text-petro-muted leading-relaxed mt-6 max-w-3xl">
+          Informasi di bagian ini bersifat edukasi umum dan dapat berubah mengikuti instruksi dokter atau petugas laboratorium. Bila paket yang kamu ambil berisi beberapa tes, ikuti persiapan yang paling ketat. Hasil pemeriksaan selalu diinterpretasikan dokter yang menangani.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PENDAFTARAN CEPAT WHATSAPP & JAM PELAYANAN ==================== -->
     <section id="pendaftaran" class="py-14 sm:py-16 bg-petro-surface border-b border-petro-border scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-8 reveal">
@@ -1630,6 +1676,220 @@
     ];
 
     // =========================================================================
+    // 2b. INFO TES LABORATORIUM — teks edukasi, direview manual di dictionary ini.
+    // Tanda persiapan: * puasa, ** sampel khusus, *** soal obat/suplemen, † pantangan lain.
+    // =========================================================================
+    const LAB_PREP_MARKS = {
+      '*': { label: 'Puasa', desc: 'Puasa sebelum pengambilan darah, durasi mengikuti tiap tes' },
+      '**': { label: 'Sampel khusus', desc: 'Perlu waktu atau cara pengambilan sampel tertentu' },
+      '***': { label: 'Tanya soal obat', desc: 'Tanyakan dulu ke dokter/petugas lab, jangan berhenti sendiri' },
+      '†': { label: 'Pantangan lain', desc: 'Ada pantangan aktivitas, makanan, atau minuman tertentu' }
+    };
+
+    const LAB_INFO = [
+      {
+        name: 'Darah Lengkap', abbr: 'Hematologi Lengkap', cat: 'Darah', aliases: ['darah lengkap', 'cbc', 'hemoglobin', 'hematokrit', 'leukosit'],
+        definition: 'Pemeriksaan darah yang menilai kondisi sel-sel darah, antara lain hemoglobin, hematokrit, jumlah eritrosit, leukosit, dan trombosit. Tes ini menjadi skrining awal untuk membantu dokter menilai anemia, infeksi atau peradangan, dan kelainan sel darah.',
+        prep: [{ t: 'Umumnya tidak perlu puasa dari tes ini sendiri. Tetap beri tahu petugas obat rutin yang sedang dikonsumsi.' }]
+      },
+      {
+        name: 'Urine Lengkap', abbr: 'Urinalisis', cat: 'Urine', aliases: ['urine lengkap', 'urinalisis', 'urin lengkap'],
+        definition: 'Pemeriksaan sampel urine secara fisik, kimia, dan mikroskopik. Tes ini membantu dokter menilai fungsi ginjal dan saluran kemih, serta melihat petunjuk gula, protein, darah, atau infeksi pada urine.',
+        prep: [
+          { m: '**', t: 'Sampel urine pagi hari, ambil bagian tengah alur (midstream) setelah membersihkan area kemaluan.' },
+          { m: '†', t: 'Jangan minum berlebihan sesaat sebelum tes. Bila sedang menstruasi, tanyakan dulu ke petugas apakah perlu menunda.' }
+        ]
+      },
+      {
+        name: 'Laju Endap Darah', abbr: 'LED / ESR', cat: 'Darah', aliases: ['led', 'esr', 'laju endap darah'],
+        definition: 'Tes yang mengukur seberapa cepat sel darah merah mengendap dalam tabung khusus. Nilai yang berubah membantu dokter melihat adanya peradangan atau infeksi secara umum, dan biasanya dibaca bersama tes lain.',
+        prep: [{ t: 'Umumnya tidak ada persiapan khusus. Beri tahu petugas bila sedang infeksi, demam, atau mengonsumsi obat tertentu.' }]
+      },
+      {
+        name: 'SGOT', abbr: 'AST', cat: 'Fungsi Hati', aliases: ['sgot', 'ast', 'fungsi hati'],
+        definition: 'SGOT adalah enzim yang banyak ditemukan di hati, tetapi juga ada di jantung dan otot. Enzim ini dapat naik bila sel-sel tersebut rusak, sehingga tes SGOT membantu dokter menilai kondisi hati dan organ terkait.',
+        prep: [
+          { m: '†', t: 'Hindari olahraga berat dan alkohol sekitar 24 jam sebelum tes.' },
+          { m: '***', t: 'Beri tahu petugas obat, jamu, atau suplemen yang rutin dikonsumsi. Jangan menghentikan obat tanpa arahan dokter.' }
+        ]
+      },
+      {
+        name: 'SGPT', abbr: 'ALT', cat: 'Fungsi Hati', aliases: ['sgpt', 'alt', 'fungsi hati'],
+        definition: 'SGPT adalah enzim yang terutama terdapat di hati. Kadar yang meningkat membantu dokter menilai adanya kerusakan atau peradangan sel hati, misalnya akibat infeksi virus, lemak hati, atau obat tertentu.',
+        prep: [
+          { m: '†', t: 'Hindari olahraga berat dan alkohol sekitar 24 jam sebelum tes.' },
+          { m: '***', t: 'Beri tahu petugas obat, jamu, atau suplemen yang rutin dikonsumsi. Jangan menghentikan obat tanpa arahan dokter.' }
+        ]
+      },
+      {
+        name: 'Bilirubin Total', abbr: '', cat: 'Fungsi Hati', aliases: ['bilirubin total', 'kuning', 'jaundice'],
+        definition: 'Bilirubin adalah pigmen kuning hasil penguraian sel darah merah tua yang diproses hati dan dibuang lewat empedu. Tes ini membantu dokter menilai fungsi hati dan aliran empedu, dan berkaitan dengan keluhan mata atau kulit menguning.',
+        prep: [
+          { m: '*', t: 'Puasa mengikuti instruksi laboratorium sebelum pengambilan darah.' },
+          { m: '†', t: 'Hindari alkohol sebelum tes dan beri tahu petugas obat yang sedang dikonsumsi.' }
+        ]
+      },
+      {
+        name: 'Bilirubin Direct & Indirect', abbr: 'Bilirubin Direk & Indirek', cat: 'Fungsi Hati', aliases: ['bilirubin direct', 'bilirubin indirect', 'bilirubin direk', 'bilirubin indirek'],
+        definition: 'Rincian bilirubin total menjadi dua fraksi: direct yang sudah diproses hati dan indirect yang belum. Perbandingannya membantu dokter menelusuri penyebab kadar bilirubin tinggi, dari sisi hati, empedu, maupun pemecahan sel darah.',
+        prep: [
+          { m: '*', t: 'Puasa mengikuti instruksi laboratorium sebelum pengambilan darah.' },
+          { m: '†', t: 'Hindari alkohol sebelum tes dan beri tahu petugas obat yang sedang dikonsumsi.' }
+        ]
+      },
+      {
+        name: 'Ureum', abbr: 'BUN', cat: 'Fungsi Ginjal', aliases: ['ureum', 'bun', 'blood urea nitrogen'],
+        definition: 'Ureum adalah sisa protein dari makanan yang disaring ginjal lalu dibuang lewat urine. Kadarnya membantu dokter menilai fungsi ginjal dan keseimbangan cairan tubuh.',
+        prep: [
+          { m: '†', t: 'Minum seperti biasa dan hindari dehidrasi atau diet sangat tinggi protein tepat sebelum tes.' },
+          { m: '***', t: 'Beri tahu petugas obat yang dikonsumsi, terutama obat ginjal atau diuretik.' }
+        ]
+      },
+      {
+        name: 'Kreatinin', abbr: '', cat: 'Fungsi Ginjal', aliases: ['kreatinin', 'creatinine'],
+        definition: 'Kreatinin adalah zat sisa dari otot yang disaring ginjal. Kadarnya di darah menjadi bahan utama untuk memperkirakan seberapa baik ginjal menyaring darah.',
+        prep: [
+          { m: '†', t: 'Hindari olahraga sangat berat dan daging matang porsi besar sekitar 24 jam sebelum tes.' },
+          { m: '***', t: 'Beri tahu petugas suplemen, terutama kreatin dan obat yang sedang dikonsumsi.' }
+        ]
+      },
+      {
+        name: 'eGFR', abbr: 'Estimasi Laju Filtrasi Glomerulus', cat: 'Fungsi Ginjal', aliases: ['egfr', 'gfr', 'filtrasi glomerulus'],
+        definition: 'eGFR adalah perkiraan kecepatan ginjal menyaring darah, dihitung dari kadar kreatinin bersama usia dan jenis kelamin. Hasilnya membantu dokter menggolongkan fungsi ginjal secara keseluruhan.',
+        prep: [{ t: 'Tidak ada sampel terpisah. Ikuti persiapan tes kreatinin karena eGFR dihitung dari hasil tersebut.' }]
+      },
+      {
+        name: 'Asam Urat', abbr: 'Uric Acid', cat: 'Metabolik', aliases: ['asam urat', 'uric acid', 'gout', 'pirai'],
+        definition: 'Asam urat adalah zat hasil penguraian purin dari makanan dan sel tubuh yang dibuang ginjal. Kadar yang tinggi dalam jangka panjang berkaitan dengan nyeri sendi gout dan batu ginjal.',
+        prep: [
+          { m: '†', t: 'Hindari jeroan, makanan laut berlebih, dan alkohol sekitar 24 jam sebelum tes.' },
+          { m: '*', t: 'Jalani puasa bila asam urat diperiksa bersama panel lain yang mengharuskan puasa.' },
+          { m: '***', t: 'Beri tahu petugas obat rutin, misalnya diuretik atau aspirin dosis rendah.' }
+        ]
+      },
+      {
+        name: 'Gula Darah Puasa', abbr: 'GDP', cat: 'Gula Darah', aliases: ['gula darah puasa', 'glukosa puasa', 'gdp'],
+        definition: 'Tes kadar gula darah setelah tidak makan dan minum berkalori selama beberapa jam. Tes ini dipakai untuk skrining dan pemantauan diabetes.',
+        prep: [
+          { m: '*', t: 'Puasa 8–12 jam. Air putih tawar tetap boleh. Hindari kopi/teh manis dan rokok pada pagi hari tes.' },
+          { m: '***', t: 'Pada pagi hari tes, tanyakan dulu ke dokter apakah obat diabetes pagi tetap diminum. Jangan mengatur sendiri.' }
+        ]
+      },
+      {
+        name: 'Gula Darah Sewaktu', abbr: 'GDS / Acak', cat: 'Gula Darah', aliases: ['gula darah sewaktu', 'gula darah acak', 'glukosa sewaktu', 'sewaktu-waktu'],
+        definition: 'Tes kadar gula darah yang diambil pada waktu kapan pun, tanpa syarat puasa dan tanpa melihat jadwal makan terakhir. Tes ini berguna untuk pemeriksaan cepat, terutama bila ada keluhan gula darah tinggi.',
+        prep: [{ t: 'Tidak perlu puasa. Beri tahu petugas jam makan terakhir dan obat diabetes yang sudah diminum hari itu.' }]
+      },
+      {
+        name: 'HbA1c', abbr: 'Hemoglobin A1c', cat: 'Gula Darah', aliases: ['hba1c', 'hemoglobin a1c', 'gula darah jangka panjang'],
+        definition: 'HbA1c adalah hemoglobin yang telah terikat gula, mencerminkan rata-rata gula darah sekitar 2–3 bulan terakhir. Tes ini membantu dokter menilai pengendalian gula darah jangka panjang, bukan gula sesaat.',
+        prep: [
+          { t: 'Tidak perlu puasa.' },
+          { m: '***', t: 'Beri tahu petugas bila ada riwayat transfusi darah, anemia, atau kehamilan, karena kondisi ini dapat memengaruhi beberapa metode pemeriksaan.' }
+        ]
+      },
+      {
+        name: 'Kolesterol Total', abbr: '', cat: 'Profil Lemak', aliases: ['kolesterol total', 'kolesterol'],
+        definition: 'Tes jumlah keseluruhan kolesterol dalam darah. Kolesterol dibutuhkan tubuh untuk hormon dan membran sel, tetapi kadar yang tinggi meningkatkan risiko penyakit jantung dan stroke, sehingga hasilnya selalu dibaca bersama HDL, LDL, dan trigliserida.',
+        prep: [
+          { m: '*', t: 'Puasa 8–12 jam. Air putih tawar tetap boleh.' },
+          { m: '†', t: 'Hindari makan sangat berlemak dan alkohol pada malam sebelum tes.' }
+        ]
+      },
+      {
+        name: 'HDL', abbr: 'High-Density Lipoprotein', cat: 'Profil Lemak', aliases: ['hdl', 'kolesterol baik'],
+        definition: 'HDL adalah jenis kolesterol yang membawa kelebihan kolesterol dari pembuluh darah kembali ke hati untuk dibuang. Kadar HDL yang baik umumnya bersifat melindungi jantung.',
+        prep: [
+          { m: '*', t: 'Puasa 8–12 jam. Air putih tawar tetap boleh.' },
+          { m: '†', t: 'Hindari makan sangat berlemak dan alkohol pada malam sebelum tes.' }
+        ]
+      },
+      {
+        name: 'LDL', abbr: 'Low-Density Lipoprotein', cat: 'Profil Lemak', aliases: ['ldl', 'kolesterol jahat'],
+        definition: 'LDL adalah jenis kolesterol yang membawa kolesterol dari hati ke sel-sel tubuh. Bila kadarnya tinggi, LDL dapat menumpuk di dinding pembuluh darah dan meningkatkan risiko penyakit jantung koroner.',
+        prep: [
+          { m: '*', t: 'Puasa 8–12 jam. Air putih tawar tetap boleh.' },
+          { m: '†', t: 'Hindari makan sangat berlemak dan alkohol pada malam sebelum tes.' }
+        ]
+      },
+      {
+        name: 'Trigliserida', abbr: '', cat: 'Profil Lemak', aliases: ['trigliserida', 'triglyceride'],
+        definition: 'Trigliserida adalah bentuk lemak utama dalam darah yang menjadi cadangan energi. Kadar yang tinggi berkaitan dengan metabolisme gula dan risiko penyakit jantung, dan sangat dipengaruhi makanan terakhir.',
+        prep: [
+          { m: '*', t: 'Puasa 8–12 jam. Air putih tawar tetap boleh.' },
+          { m: '†', t: 'Hindari alkohol beberapa hari sebelum tes dan makan sangat berlemak pada malam sebelumnya.' }
+        ]
+      },
+      {
+        name: 'Vitamin D Total', abbr: '25(OH)D', cat: 'Nutrisi', aliases: ['vitamin d', 'vitamin d total', '25-oh-d'],
+        definition: 'Tes kadar vitamin D bentuk simpanan dalam darah. Vitamin D berperan pada penyerapan kalsium untuk tulang dan gigi, serta mendukung fungsi otot dan daya tahan tubuh.',
+        prep: [{ t: 'Umumnya tidak perlu puasa. Beri tahu petugas dosis suplemen vitamin D atau kalsium yang sedang dikonsumsi.' }]
+      },
+      {
+        name: 'CEA', abbr: 'Carcinoembryonic Antigen', cat: 'Penanda Tumor', aliases: ['cea', 'penanda tumor'],
+        definition: 'CEA adalah protein yang kadarnya dapat meningkat pada beberapa jenis kanker, terutama kanker saluran cerna. Tes ini terutama dipakai untuk memantau perjalanan penyakit dan respons terapi, bukan sebagai tes diagnosis yang berdiri sendiri.',
+        prep: [{ t: 'Umumnya tidak ada persiapan khusus. Beri tahu petugas riwayat pengobatan dan kebiasaan merokok.' }]
+      },
+      {
+        name: 'PSA', abbr: 'Prostate-Specific Antigen', cat: 'Penanda Tumor', aliases: ['psa', 'prostat'],
+        definition: 'PSA adalah protein yang dihasilkan kelenjar prostat. Tes ini membantu skrining dan pemantauan kesehatan prostat, dengan catatan kadar dapat meningkat juga pada pembesaran prostat jinak atau peradangan.',
+        prep: [
+          { m: '†', t: 'Hindari ejakulasi, bersepeda lama, dan aktivitas yang menekan area prostat sekitar 24–48 jam sebelum tes, sesuai anjuran dokter.' }
+        ]
+      },
+      {
+        name: 'CA-125', abbr: '', cat: 'Penanda Tumor', aliases: ['ca-125', 'ca125', 'penanda tumor'],
+        definition: 'CA-125 adalah protein yang kadarnya dapat meningkat pada gangguan indung telur dan beberapa kondisi lain. Tes ini terutama dipakai dokter untuk membantu pemantauan penyakit dan respons terapi secara berkesinambungan.',
+        prep: [{ t: 'Umumnya tidak ada persiapan khusus. Beri tahu dokter bila sedang menstruasi, hamil, atau punya riwayat penyakit kandungan.' }]
+      },
+      {
+        name: 'HBsAg', abbr: 'Hepatitis B Surface Antigen', cat: 'Infeksi', aliases: ['hbsag', 'hepatitis b'],
+        definition: 'HBsAg adalah penanda infeksi hepatitis B yang aktif. Tes ini dipakai untuk skrining hepatitis B, misalnya sebelum kehamilan, operasi, atau keperluan administrasi kesehatan.',
+        prep: [{ t: 'Umumnya tidak perlu puasa. Beri tahu petugas riwayat vaksinasi hepatitis B yang pernah diterima.' }]
+      },
+      {
+        name: 'Anti-HIV', abbr: '', cat: 'Infeksi', aliases: ['anti-hiv', 'hiv', 'aids'],
+        definition: 'Tes skrining antibodi terhadap HIV di darah. Hasil reaktif pada tes skrining selalu perlu dipastikan dengan tes konfirmasi sebelum diagnosis ditegakkan, dan prosesnya dijaga kerahasiaannya.',
+        prep: [{ t: 'Umumnya tidak perlu puasa. Petugas akan menjelaskan alur pemeriksaan dan konseling bila diperlukan.' }]
+      },
+      {
+        name: 'IgM Toksoplasma & Rubella', abbr: 'Toxo & Rubella IgM', cat: 'Infeksi', aliases: ['igm toksoplasma', 'toksoplasma', 'rubella', 'toxo'],
+        definition: 'Tes antibodi IgM terhadap parasit Toksoplasma dan virus rubella. IgM menandakan respons imun yang baru terbentuk, sehingga tes ini membantu dokter menilai paparan infeksi yang baru atau sedang berlangsung, penting terutama pada masa pra-nikah dan kehamilan.',
+        prep: [{ t: 'Umumnya tidak ada persiapan khusus. Beri tahu dokter keluhan saat ini dan riwayat paparan hewan atau makanan yang dicurigai.' }]
+      },
+      {
+        name: 'Influenza A/B', abbr: 'Rapid Antigen Influenza', cat: 'Infeksi', aliases: ['influenza', 'flu', 'antigen influenza'],
+        definition: 'Tes cepat antigen influenza A dan B dari sampel usap saluran napas. Hasilnya membantu dokter membedakan flu influenza dari batuk pilek biasa dan memutuskan terapi lebih awal.',
+        prep: [
+          { m: '**', t: 'Sampel diambil dengan usap hidung/tenggorok oleh petugas. Datanglah saat gejala masih awal bila memungkinkan, sesuai anjuran dokter.' }
+        ]
+      },
+      {
+        name: 'Panel Alergi 55 Alergen', abbr: 'Alergen Spesifik IgE', cat: 'Alergi', aliases: ['panel alergi', '55 panel alergen', 'alergen', 'alergi'],
+        definition: 'Tes darah untuk mengukur antibodi IgE terhadap 55 alergen khas Indonesia, yang dapat mencakup makanan dan alergen hirup seperti debu dan tungau. Hasilnya membantu menelusuri penyebab alergi yang belum jelas.',
+        prep: [
+          { m: '***', t: 'Obat antihistamin atau obat alergi dapat memengaruhi beberapa tes alergi. Tanyakan dulu ke laboratorium sebelum menghentikan obat apa pun.' }
+        ]
+      },
+      {
+        name: 'Analisa Sperma', abbr: 'Analisis Semen', cat: 'Kesuburan', aliases: ['analisa sperma', 'sperma', 'semen', 'kesuburan pria'],
+        definition: 'Pemeriksaan sampel air mani untuk menilai jumlah, gerak, dan bentuk sel sperma. Tes ini menjadi langkah awal evaluasi kesuburan pria dan biasanya diulang bila hasil pertama belum dapat disimpulkan.',
+        prep: [
+          { m: '**', t: 'Tidak ejakulasi selama 2–5 hari sebelum tes. Kumpulkan seluruh sampel ke wadah steril dari lab dan antar ke laboratorium segera, umumnya kurang dari 1 jam, sesuai petunjuk petugas.' },
+          { m: '†', t: 'Hindari pelumas apa pun saat pengambilan sampel dan beri tahu petugas bila sampel tidak terkumpul lengkap.' }
+        ]
+      },
+      {
+        name: 'Laboratorium Lengkap', abbr: 'Panel Lab Sesuai Paket', cat: 'Umum', aliases: ['laboratorium lengkap', 'lab lengkap', 'paket lab'],
+        definition: 'Istilah ini berarti rangkaian tes laboratorium sesuai isi paket yang dipilih, yang rinciannya berbeda-beda. Rincian tes pada paketmu dapat dilihat pada kartu paket di katalog halaman ini.',
+        prep: [
+          { m: '*', t: 'Bila di dalam paket ada tes yang mewajibkan puasa, jalani puasa mengikuti tes tersebut.' },
+          { m: '***', t: 'Tanyakan petugas obat rutin yang perlu diinformasikan sebelum pengambilan darah.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
     // 3. HELPER FUNCTIONS
     // =========================================================================
     function getDiscountPercent(price, oldPrice) {
@@ -2378,6 +2638,63 @@
       item.setAttribute('data-open', isOpen ? 'false' : 'true');
     };
 
+    function renderLabInfo() {
+      const grid = document.getElementById('labGrid');
+      const empty = document.getElementById('labEmptyState');
+      const countLabel = document.getElementById('labCountLabel');
+      const legend = document.getElementById('labLegend');
+      if (!grid) return;
+
+      const usedMarks = Object.keys(LAB_PREP_MARKS).filter((mark) =>
+        LAB_INFO.some((entry) => entry.prep.some((p) => p.m === mark))
+      );
+      if (legend) {
+        legend.innerHTML = usedMarks.map((mark) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-petro-surface border border-petro-border text-xs text-petro-muted">
+            <strong class="text-petro-green">${mark}</strong> ${LAB_PREP_MARKS[mark].label} — ${LAB_PREP_MARKS[mark].desc}
+          </span>
+        `).join('');
+      }
+
+      const q = (document.getElementById('labSearch')?.value || '').trim().toLowerCase();
+      const list = LAB_INFO.filter((entry) => {
+        if (!q) return true;
+        const hay = [entry.name, entry.abbr, entry.cat, (entry.aliases || []).join(' '), entry.definition, entry.prep.map((p) => p.t).join(' ')]
+          .join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countLabel) countLabel.textContent = `Menampilkan ${list.length} dari ${LAB_INFO.length} tes lab`;
+      grid.innerHTML = list.map((entry) => {
+        const badges = [...new Set(entry.prep.map((p) => p.m).filter(Boolean))];
+        return `
+          <article class="bg-petro-surface/60 rounded-2xl border border-petro-border p-5 flex flex-col">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="text-base font-extrabold text-petro-ink leading-snug">${entry.name}${entry.abbr ? ` <span class="text-xs font-bold text-petro-green">(${entry.abbr})</span>` : ''}</h3>
+              <span class="shrink-0 px-2 py-1 rounded-md bg-white border border-petro-border text-[10px] font-bold uppercase tracking-wide text-petro-muted">${entry.cat}</span>
+            </div>
+            ${badges.length ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${badges.map((mark) => `<span class="px-2 py-0.5 rounded-full bg-petro-greenTint text-petro-green text-[11px] font-bold"><sup>${mark}</sup> ${LAB_PREP_MARKS[mark].label}</span>`).join('')}</div>` : ''}
+            <p class="text-sm text-petro-muted leading-relaxed">${entry.definition}</p>
+            <div class="mt-3 pt-3 border-t border-petro-border/70">
+              <p class="text-xs font-bold text-petro-ink mb-1.5">Persiapan</p>
+              <ul class="space-y-1.5">
+                ${entry.prep.map((p) => `<li class="text-xs sm:text-sm text-petro-muted leading-relaxed">${p.m ? `<sup class="font-bold text-petro-green mr-1">${p.m}</sup>` : '• '}${p.t}</li>`).join('')}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (empty) empty.classList.toggle('hidden', list.length !== 0);
+      grid.classList.toggle('hidden', list.length === 0);
+    }
+
+    window.resetLabSearch = function() {
+      const searchEl = document.getElementById('labSearch');
+      if (searchEl) searchEl.value = '';
+      renderLabInfo();
+    };
+
     // =========================================================================
     // 8. FORM PENDAFTARAN CEPAT WHATSAPP (CP: LABORATORIUM RSPG 0851-5199-7300)
     // =========================================================================
@@ -2670,6 +2987,10 @@
       // Prep & FAQ
       renderPrepChecklist();
       renderFaqAccordion();
+
+      // Info Lab
+      renderLabInfo();
+      document.getElementById('labSearch')?.addEventListener('input', renderLabInfo);
 
       // Back to Top
       document.getElementById('backToTopBtn')?.addEventListener('click', () => {
