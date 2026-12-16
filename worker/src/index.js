@@ -40,6 +40,57 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
+const PBKDF2_ITER = 100000;
+
+function toB64(buf) {
+  let s = '';
+  for (const b of new Uint8Array(buf)) s += String.fromCharCode(b);
+  return btoa(s);
+}
+
+function fromB64(str) {
+  const bin = atob(str);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function hashPassword(pass, saltB64, iterations) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: fromB64(saltB64), iterations, hash: 'SHA-256' },
+    key,
+    256
+  );
+  return toB64(bits);
+}
+
+async function makePasswordHash(pass) {
+  const salt = toB64(crypto.getRandomValues(new Uint8Array(16)));
+  const hash = await hashPassword(pass, salt, PBKDF2_ITER);
+  return 'pbkdf2$' + PBKDF2_ITER + '$' + salt + '$' + hash;
+}
+
+async function verifyPassword(pass, stored) {
+  const parts = String(stored || '').split('$');
+  if (parts.length !== 4 || parts[0] !== 'pbkdf2') return false;
+  const iterations = Number(parts[1]);
+  if (!iterations || iterations < 10000) return false;
+  const hash = await hashPassword(pass, parts[2], iterations);
+  return safeEqual(hash, parts[3]);
+}
+
+function validateUser(body, requirePass) {
+  if (!body || typeof body !== 'object') return 'Body tidak valid';
+  const username = String(body.username ?? '').trim().toLowerCase();
+  if (!/^[a-z0-9._-]{3,40}$/.test(username)) return 'User 3-40 karakter: huruf kecil, angka, titik, garis bawah, atau strip';
+  if (requirePass || body.pass) {
+    const pass = String(body.pass ?? '');
+    if (pass.length < 8 || pass.length > 200) return 'Password minimal 8 karakter';
+  }
+  return null;
+}
+
 async function signToken(env) {
   const payload = b64url(enc.encode(JSON.stringify({ exp: Date.now() + TOKEN_TTL_MS })));
   const sig = b64url(await hmac(payload, env.TOKEN_SECRET));
@@ -138,14 +189,74 @@ async function handle(request, env) {
   if (method === 'POST' && path === '/api/login') {
     let body;
     try { body = await request.json(); } catch { return json({ error: 'Body tidak valid' }, 400, headers); }
-    const userOk = safeEqual(String(body.user || ''), env.ADMIN_USER || '');
-    const passOk = safeEqual(String(body.pass || ''), env.ADMIN_PASS || '');
-    if (!userOk || !passOk || !env.TOKEN_SECRET) return json({ error: 'User atau password salah' }, 401, headers);
-    return json({ token: await signToken(env) }, 200, headers);
+    const user = String(body.user || '');
+    const pass = String(body.pass || '');
+    let ok = false;
+    if (env.ADMIN_USER && safeEqual(user, env.ADMIN_USER) && safeEqual(pass, env.ADMIN_PASS || '')) {
+      ok = true;
+    } else {
+      const row = await env.DB.prepare('SELECT username, pass_hash FROM users WHERE username = ?')
+        .bind(user.trim().toLowerCase()).first();
+      if (row && row.pass_hash) ok = await verifyPassword(pass, row.pass_hash);
+    }
+    if (!ok || !env.TOKEN_SECRET) return json({ error: 'User atau password salah' }, 401, headers);
+    return json({ token: await signToken(env), user: user.trim().toLowerCase() || env.ADMIN_USER }, 200, headers);
   }
 
-  const authPaths = path.startsWith('/api/tests') || path === '/api/theme';
+  const authPaths = path.startsWith('/api/tests') || path.startsWith('/api/users') || path === '/api/theme';
   if (authPaths && !(await verifyToken(request, env))) return json({ error: 'Unauthorized' }, 401, headers);
+
+  if (method === 'GET' && path === '/api/users') {
+    const { results } = await env.DB.prepare('SELECT id, username, created_at, updated_at FROM users ORDER BY id ASC').all();
+    return json({ users: results }, 200, headers);
+  }
+
+  if (method === 'POST' && path === '/api/users') {
+    let body;
+    try { body = await request.json(); } catch { return json({ error: 'Body tidak valid' }, 400, headers); }
+    const err = validateUser(body, true);
+    if (err) return json({ error: err }, 400, headers);
+    const username = String(body.username).trim().toLowerCase();
+    const exists = await env.DB.prepare('SELECT id FROM users WHERE username = ?').bind(username).first();
+    if (exists) return json({ error: 'User sudah ada' }, 409, headers);
+    const hash = await makePasswordHash(String(body.pass));
+    const res = await env.DB.prepare(
+      'INSERT INTO users (username, pass_hash, created_at, updated_at) VALUES (?, ?, datetime(\'now\'), datetime(\'now\'))'
+    ).bind(username, hash).run();
+    return json({ user: { id: res.meta.last_row_id, username } }, 201, headers);
+  }
+
+  const userMatch = path.match(/^\/api\/users\/(\d+)$/);
+  if (userMatch) {
+    const id = Number(userMatch[1]);
+    if (method === 'PUT') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Body tidak valid' }, 400, headers); }
+      const err = validateUser(body, false);
+      if (err) return json({ error: err }, 400, headers);
+      const username = String(body.username).trim().toLowerCase();
+      const clash = await env.DB.prepare('SELECT id FROM users WHERE username = ? AND id <> ?').bind(username, id).first();
+      if (clash) return json({ error: 'User sudah ada' }, 409, headers);
+      let res;
+      if (body.pass) {
+        const hash = await makePasswordHash(String(body.pass));
+        res = await env.DB.prepare(
+          'UPDATE users SET username = ?, pass_hash = ?, updated_at = datetime(\'now\') WHERE id = ?'
+        ).bind(username, hash, id).run();
+      } else {
+        res = await env.DB.prepare(
+          'UPDATE users SET username = ?, updated_at = datetime(\'now\') WHERE id = ?'
+        ).bind(username, id).run();
+      }
+      if (!res.meta.changes) return json({ error: 'User tidak ditemukan' }, 404, headers);
+      return json({ user: { id, username } }, 200, headers);
+    }
+    if (method === 'DELETE') {
+      const res = await env.DB.prepare('DELETE FROM users WHERE id = ?').bind(id).run();
+      if (!res.meta.changes) return json({ error: 'User tidak ditemukan' }, 404, headers);
+      return json({ ok: true }, 200, headers);
+    }
+  }
 
   if (method === 'POST' && path === '/api/tests') {
     let body;

@@ -64,6 +64,7 @@
     <div class="flex flex-wrap gap-2 mb-6" role="tablist">
       <button type="button" data-tab="tests" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white">Tes Lab</button>
       <button type="button" data-tab="theme" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Warna UI</button>
+      <button type="button" data-tab="users" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">User</button>
     </div>
 
     <div id="testsTab">
@@ -152,6 +153,56 @@
         <button id="themeResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-100">Reset ke Default</button>
       </div>
     </div>
+
+    <div id="usersTab" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold">User Admin</h2>
+          <p id="usersCount" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="addUserBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">+ Tambah User</button>
+      </div>
+
+      <div id="userFormWrap" class="hidden bg-white rounded-2xl border border-slate-200 p-5 mb-6 shadow-sm">
+        <h3 id="userFormTitle" class="text-base font-extrabold">Tambah User</h3>
+        <form id="userForm" class="mt-4 space-y-4">
+          <input type="hidden" id="ufId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ufUsername" class="block text-xs font-bold text-slate-600 mb-1">Username</label>
+              <input id="ufUsername" type="text" required minlength="3" maxlength="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+              <p class="mt-1 text-[11px] text-slate-500">Huruf kecil, angka, titik, garis bawah, atau strip.</p>
+            </div>
+            <div>
+              <label for="ufPass" class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+              <input id="ufPass" type="password" minlength="8" maxlength="200" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+              <p id="ufPassHint" class="mt-1 text-[11px] text-slate-500">Minimal 8 karakter.</p>
+            </div>
+          </div>
+          <p id="userFormError" class="hidden text-xs font-semibold text-red-600"></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" id="userSaveBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Simpan</button>
+            <button type="button" id="userCancelBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-100">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-4 py-3 font-bold">Username</th>
+                <th class="px-4 py-3 font-bold">Dibuat</th>
+                <th class="px-4 py-3 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="mt-3 text-[11px] text-slate-500">Akun bawaan dari secret Worker (<code>ADMIN_USER</code>/<code>ADMIN_PASS</code>) tidak tampil di sini dan selalu bisa login.</p>
+    </div>
   </section>
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
@@ -177,6 +228,7 @@
       const MARK_OPTIONS = [['', 'Tanpa penanda'], ['*', '* Puasa'], ['**', '** Sampel khusus'], ['***', '*** Tanya soal obat'], ['†', '† Pantangan lain']];
 
       let tests = [];
+      let users = [];
       let themeInputs = {};
 
       function esc(v) {
@@ -230,6 +282,7 @@
         loadTests();
         renderThemeForm();
         loadTheme();
+        loadUsers();
       }
 
       async function loadTests() {
@@ -468,6 +521,89 @@
         }
       });
 
+      async function loadUsers() {
+        try {
+          const data = await api('/api/users', { headers: authHeaders() });
+          users = data.users || [];
+          renderUsersTable();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      function renderUsersTable() {
+        const tbody = document.getElementById('usersTbody');
+        document.getElementById('usersCount').textContent = users.length + ' user terdaftar.';
+        tbody.innerHTML = users.length ? users.map(function (u) {
+          return '<tr class="border-t border-slate-100">' +
+            '<td class="px-4 py-3 font-bold text-slate-900">' + esc(u.username) + '</td>' +
+            '<td class="px-4 py-3 text-xs text-slate-500 tabular-nums">' + esc(u.created_at || '-') + '</td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" data-uedit="' + u.id + '" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100">Edit</button> <button type="button" data-udel="' + u.id + '" class="px-2.5 py-1.5 rounded-lg border border-red-200 text-xs font-bold text-red-600 hover:bg-red-50">Hapus</button></td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="3" class="px-4 py-6 text-center text-sm text-slate-500">Belum ada user tambahan.</td></tr>';
+      }
+
+      function openUserForm(user) {
+        const wrap = document.getElementById('userFormWrap');
+        wrap.classList.remove('hidden');
+        document.getElementById('userFormTitle').textContent = user ? 'Edit User' : 'Tambah User';
+        document.getElementById('ufId').value = user ? user.id : '';
+        document.getElementById('ufUsername').value = user ? user.username : '';
+        document.getElementById('ufPass').value = '';
+        document.getElementById('ufPass').required = !user;
+        document.getElementById('ufPassHint').textContent = user ? 'Kosongkan bila password tidak diubah.' : 'Minimal 8 karakter.';
+        document.getElementById('userFormError').classList.add('hidden');
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function closeUserForm() {
+        document.getElementById('userFormWrap').classList.add('hidden');
+      }
+
+      document.getElementById('addUserBtn').addEventListener('click', function () { openUserForm(null); });
+      document.getElementById('userCancelBtn').addEventListener('click', closeUserForm);
+
+      document.getElementById('usersTbody').addEventListener('click', function (ev) {
+        const editId = ev.target.getAttribute('data-uedit');
+        const delId = ev.target.getAttribute('data-udel');
+        if (editId) {
+          const u = users.find(function (x) { return x.id === Number(editId); });
+          if (u) openUserForm(u);
+        }
+        if (delId) {
+          const u = users.find(function (x) { return x.id === Number(delId); });
+          if (!u) return;
+          if (!window.confirm('Hapus user "' + u.username + '"?')) return;
+          api('/api/users/' + u.id, { method: 'DELETE', headers: authHeaders() })
+            .then(function () { toast('User dihapus.'); loadUsers(); })
+            .catch(function (e) { toast(e.message); });
+        }
+      });
+
+      document.getElementById('userForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const errEl = document.getElementById('userFormError');
+        errEl.classList.add('hidden');
+        const id = document.getElementById('ufId').value;
+        const payload = { username: document.getElementById('ufUsername').value.trim() };
+        const pass = document.getElementById('ufPass').value;
+        if (pass) payload.pass = pass;
+        try {
+          if (id) {
+            await api('/api/users/' + id, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+            toast('User diperbarui.');
+          } else {
+            await api('/api/users', { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+            toast('User ditambahkan.');
+          }
+          closeUserForm();
+          loadUsers();
+        } catch (e) {
+          errEl.textContent = e.message;
+          errEl.classList.remove('hidden');
+        }
+      });
+
       document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const tab = btn.getAttribute('data-tab');
@@ -482,6 +618,7 @@
           });
           document.getElementById('testsTab').classList.toggle('hidden', tab !== 'tests');
           document.getElementById('themeTab').classList.toggle('hidden', tab !== 'theme');
+          document.getElementById('usersTab').classList.toggle('hidden', tab !== 'users');
         });
       });
 

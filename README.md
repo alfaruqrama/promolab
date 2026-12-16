@@ -39,6 +39,7 @@ Buka `https://labrspg.pages.dev/admin`, login dengan user/password admin:
 
 - Tab **Tes Lab** — tambah/edit/hapus tes (nama, kelompok, definisi awam, persiapan + penanda, urutan, tampil/sembunyi).
 - Tab **Warna UI** — ubah 10 warna utama, simpan untuk semua pengunjung.
+- Tab **User** — tambah/edit/hapus user admin (password di-hash PBKDF2 di D1). Akun dari secret Worker tetap bisa login.
 
 Admin mengubah database D1; halaman publik mengambil data terbaru saat dibuka.
 
