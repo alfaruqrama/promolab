@@ -31,11 +31,11 @@ wrangler secret put TOKEN_SECRET --name lab-rspg-api
 cd worker && wrangler deploy
 ```
 
-Salin URL Worker (`https://lab-rspg-api.<subdomain>.workers.dev`) ke konstanta `API_BASE` di `index.html` dan `admin.html`, lalu commit + push ke `main` (Cloudflare Pages project `labrspg` auto-deploy ke `https://labrspg.pages.dev/`).
+Salin URL Worker (`https://lab-rspg-api.fspentum.workers.dev`) ke konstanta `API_BASE` di `index.html` dan `admin.html`, lalu commit + push ke `main` (Cloudflare Pages project `labrspg` auto-deploy ke `https://labrspg.pages.dev/`).
 
 ## Update data
 
-Buka `https://labrspg.pages.dev/admin.html`, login dengan user/password admin:
+Buka `https://labrspg.pages.dev/admin`, login dengan user/password admin:
 
 - Tab **Tes Lab** — tambah/edit/hapus tes (nama, kelompok, definisi awam, persiapan + penanda, urutan, tampil/sembunyi).
 - Tab **Warna UI** — ubah 10 warna utama, simpan untuk semua pengunjung.
