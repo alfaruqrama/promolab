@@ -1629,7 +1629,8 @@ window.LAB_DEFAULTS = {
         "HbA1c",
         "Gula Darah (Sewaktu-waktu)",
         "Konsultasi Dokter"
-      ]
+      ],
+      "img": "assets/promos/sahabat.jpg"
     },
     {
       "name": "Paket Sahabat Ginjal",
@@ -1641,7 +1642,8 @@ window.LAB_DEFAULTS = {
         "Kreatinin",
         "Asam Urat",
         "Konsultasi Dokter"
-      ]
+      ],
+      "img": "assets/promos/sahabat.jpg"
     },
     {
       "name": "Paket Sahabat Jantung (Basic)",
@@ -1653,7 +1655,8 @@ window.LAB_DEFAULTS = {
         "HDL & LDL",
         "Trigliserida",
         "Konsultasi Dokter"
-      ]
+      ],
+      "img": "assets/promos/sahabat.jpg"
     },
     {
       "name": "Paket Sahabat Hati",
@@ -1665,7 +1668,8 @@ window.LAB_DEFAULTS = {
         "Bilirubin Total",
         "Bilirubin Direct & Indirect",
         "Konsultasi Dokter"
-      ]
+      ],
+      "img": "assets/promos/sahabat.jpg"
     },
     {
       "name": "Mini MCU (Stik)",
@@ -1676,7 +1680,8 @@ window.LAB_DEFAULTS = {
         "Gula Darah Acak",
         "Kolesterol",
         "Asam Urat"
-      ]
+      ],
+      "img": "assets/promos/mini-mcu.jpg"
     },
     {
       "name": "Skrining Vitamin D",
@@ -1686,7 +1691,8 @@ window.LAB_DEFAULTS = {
       "items": [
         "Pemeriksaan Kadar Vitamin D Total",
         "Deteksi Defisiensi & Imunitas Tubuh"
-      ]
+      ],
+      "img": "assets/promos/vitamin-d.jpg"
     },
     {
       "name": "Pemeriksaan Antigen Influenza (A & B)",
@@ -1696,7 +1702,8 @@ window.LAB_DEFAULTS = {
       "items": [
         "Deteksi Virus Influenza Tipe A & B",
         "Hasil Cepat 15–30 Menit"
-      ]
+      ],
+      "img": "assets/promos/antigen-influenza.jpg"
     },
     {
       "name": "Tes Alergi IgE Atopy (55 Panel Lokal)",
@@ -1707,7 +1714,8 @@ window.LAB_DEFAULTS = {
         "55 Panel Alergen Khas Indonesia",
         "Deteksi Makanan, Debu, Tungau & Serangga",
         "Free Konsultasi Dokter Spesialis"
-      ]
+      ],
+      "img": "assets/promos/alergi-ige.jpg"
     },
     {
       "name": "Skrining HIV",
@@ -1718,7 +1726,8 @@ window.LAB_DEFAULTS = {
         "Tes Anti-HIV",
         "Pembacaan Hasil oleh Dokter Umum",
         "Bonus Free Merchandise"
-      ]
+      ],
+      "img": "assets/promos/hiv.jpg"
     },
     {
       "name": "Sunday Promo — Cek Lab Let's Go (Diskon 10%)",
@@ -1729,7 +1738,8 @@ window.LAB_DEFAULTS = {
         "Diskon 10% seluruh item pemeriksaan laboratorium hari Minggu",
         "Layanan Laboratorium Buka 24 Jam",
         "Tidak dapat digabung dengan promo paket lainnya"
-      ]
+      ],
+      "img": "assets/promos/sunday-promo.jpg"
     }
   ]
 };

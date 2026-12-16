@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Laboratorium RS Petrokimia Gresik — Info Tes, Persiapan &amp; Promo</title>
   <meta name="description" content="Informasi tes laboratorium, persiapan sebelum pemeriksaan, dan promo lab RS Petrokimia Gresik. Layanan laboratorium buka 24 jam." />
+  <link rel="icon" type="image/png" href="assets/rspg-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -72,48 +73,113 @@
     }
   </style>
 </head>
-<body class="bg-white text-petro-ink antialiased selection:bg-petro-greenTint selection:text-petro-green">
+<body class="bg-white text-petro-ink antialiased selection:bg-petro-greenTint selection:text-petro-green min-h-screen flex flex-col">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-petro-border">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <button type="button" data-tab="beranda" class="flex items-center gap-2.5 min-w-0 text-left" aria-label="Beranda">
-        <span class="w-9 h-9 rounded-xl bg-petro-green text-white flex items-center justify-center font-extrabold text-sm shrink-0">L</span>
-        <span class="leading-tight min-w-0">
+        <img src="assets/rspg-logo.png" alt="Logo RS Petrokimia Gresik" class="h-9 w-auto shrink-0" />
+        <span class="leading-tight min-w-0 block">
           <span class="block text-sm font-extrabold text-petro-ink truncate">Laboratorium RSPG</span>
           <span class="block text-[11px] font-semibold text-petro-muted truncate">RS Petrokimia Gresik</span>
         </span>
       </button>
-      <a href="https://wa.me/6285151997300?text=Halo%20Laboratorium%20RSPG%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center px-4 py-2 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-xs sm:text-sm font-bold transition-colors">
-        Tanya via WA
-      </a>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="tel:+62313978658" class="hidden md:inline-block text-xs font-bold text-petro-muted hover:text-petro-green tabular-nums">(031) 3978658</a>
+        <a href="https://wa.me/6285151997300?text=Halo%20Laboratorium%20RSPG%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-xs sm:text-sm font-bold transition-colors">
+          Tanya via WA
+        </a>
+      </div>
     </div>
     <nav id="tabBar" role="tablist" aria-label="Menu halaman" class="border-t border-petro-border bg-white">
       <div class="max-w-6xl mx-auto px-2 sm:px-6 flex gap-1 overflow-x-auto">
-        <button type="button" role="tab" data-tab="beranda" aria-selected="true" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Beranda</button>
-        <button type="button" role="tab" data-tab="info-lab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Info Lab</button>
-        <button type="button" role="tab" data-tab="persiapan" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Persiapan</button>
-        <button type="button" role="tab" data-tab="promo" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Promo</button>
-        <button type="button" role="tab" data-tab="faq" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">FAQ</button>
-        <button type="button" role="tab" data-tab="kontak" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Kontak</button>
+        <button type="button" role="tab" data-tab="beranda" aria-selected="true" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap rounded-lg my-1.5 text-petro-muted hover:text-petro-green transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</button>
+        <button type="button" role="tab" data-tab="info-lab" aria-selected="false" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap rounded-lg my-1.5 text-petro-muted hover:text-petro-green transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4"/><path d="M11 3v6l-4.5 8.5A2 2 0 0 0 8.3 21h7.4a2 2 0 0 0 1.8-3.5L13 9V3"/><path d="M8 15h8"/></svg>Info Lab</button>
+        <button type="button" role="tab" data-tab="persiapan" aria-selected="false" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap rounded-lg my-1.5 text-petro-muted hover:text-petro-green transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Persiapan</button>
+        <button type="button" role="tab" data-tab="promo" aria-selected="false" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap rounded-lg my-1.5 text-petro-muted hover:text-petro-green transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a1.4 1.4 0 0 1 0 2Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>Promo</button>
+        <button type="button" role="tab" data-tab="faq" aria-selected="false" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap rounded-lg my-1.5 text-petro-muted hover:text-petro-green transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7v.5"/><path d="M12 17h.01"/></svg>FAQ</button>
+        <button type="button" role="tab" data-tab="kontak" aria-selected="false" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap rounded-lg my-1.5 text-petro-muted hover:text-petro-green transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Kontak</button>
       </div>
     </nav>
   </header>
 
-  <main id="atas">
-    <!-- HERO -->
+  <main id="atas" class="flex-1">
+    <!-- BERANDA -->
     <section data-tab-panel="beranda" role="tabpanel" aria-label="Beranda" class="bg-petro-surface border-b border-petro-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <p class="text-xs font-bold uppercase tracking-wider text-petro-green">Layanan Laboratorium &bull; Buka 24 Jam</p>
-        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-petro-ink tracking-tight leading-tight max-w-2xl">
-          Informasi Tes Laboratorium &amp; Promo RS Petrokimia Gresik
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-petro-muted max-w-2xl">
-          Kenali pemeriksaan lab, siapkan diri sebelum datang, dan lihat promo lab yang sedang berlaku.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <button type="button" data-tab="info-lab" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-sm font-bold transition-colors">Lihat Info Lab</button>
-          <button type="button" data-tab="promo" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white hover:bg-petro-greenTint border border-petro-border text-petro-ink text-sm font-bold transition-colors">Lihat Promo Lab</button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-petro-green">Layanan Laboratorium &bull; Buka 24 Jam</p>
+            <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-petro-ink tracking-tight leading-tight">
+              Informasi Tes Laboratorium &amp; Promo RS Petrokimia Gresik
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-petro-muted max-w-xl">
+              Kenali pemeriksaan lab, siapkan diri sebelum datang, dan lihat promo lab yang sedang berlaku.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" data-tab="info-lab" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-sm font-bold transition-colors">Lihat Info Lab</button>
+              <button type="button" data-tab="promo" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white hover:bg-petro-greenTint border border-petro-border text-petro-ink text-sm font-bold transition-colors">Lihat Promo Lab</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="grid grid-cols-1 gap-3">
+              <div class="bg-white rounded-2xl border border-petro-border p-5 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-petro-greenTint text-petro-green flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <div>
+                  <p class="text-xl font-extrabold text-petro-ink leading-none">24 Jam</p>
+                  <p class="text-xs font-semibold text-petro-muted mt-1">Buka setiap hari, termasuk Minggu</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-petro-border p-5 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-petro-blueTint text-petro-blue flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4"/><path d="M11 3v6l-4.5 8.5A2 2 0 0 0 8.3 21h7.4a2 2 0 0 0 1.8-3.5L13 9V3"/><path d="M8 15h8"/></svg>
+                </span>
+                <div>
+                  <p class="text-xl font-extrabold text-petro-ink leading-none"><span id="heroTestCount">102</span> Tes</p>
+                  <p class="text-xs font-semibold text-petro-muted mt-1">Jenis pemeriksaan laboratorium</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-petro-border p-5 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-petro-blueTint/60 text-petro-blue flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a1.4 1.4 0 0 1 0 2Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+                </span>
+                <div>
+                  <p class="text-xl font-extrabold text-petro-ink leading-none">Diskon 10%</p>
+                  <p class="text-xs font-semibold text-petro-muted mt-1">Pemeriksaan lab setiap hari Minggu</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <h2 class="text-lg font-extrabold text-petro-ink">Alur Pemeriksaan</h2>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white rounded-2xl border border-petro-border p-5">
+              <span class="w-7 h-7 rounded-lg bg-petro-green text-white flex items-center justify-center text-xs font-extrabold">1</span>
+              <p class="mt-3 text-sm font-extrabold text-petro-ink">Daftar</p>
+              <p class="text-xs text-petro-muted mt-1">Hubungi WhatsApp atau datang langsung ke pendaftaran.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-petro-border p-5">
+              <span class="w-7 h-7 rounded-lg bg-petro-green text-white flex items-center justify-center text-xs font-extrabold">2</span>
+              <p class="mt-3 text-sm font-extrabold text-petro-ink">Ambil Sampel</p>
+              <p class="text-xs text-petro-muted mt-1">Petugas mengambil darah, urine, atau sampel lain sesuai tes.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-petro-border p-5">
+              <span class="w-7 h-7 rounded-lg bg-petro-green text-white flex items-center justify-center text-xs font-extrabold">3</span>
+              <p class="mt-3 text-sm font-extrabold text-petro-ink">Hasil</p>
+              <p class="text-xs text-petro-muted mt-1">Hasil cepat 15&ndash;30 menit, tes lain 1&ndash;2 hari kerja.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -147,19 +213,40 @@
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Persiapan Sebelum Pemeriksaan</h2>
         <p class="mt-1.5 text-sm text-petro-muted max-w-2xl">Ikuti persiapan agar hasil pemeriksaan akurat. Penggunaan obat tetap sesuai arahan dokter.</p>
 
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl border border-petro-border p-5">
-            <h3 class="text-sm font-extrabold text-petro-ink">Penanda di Info Lab</h3>
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-petro-greenTint text-petro-green flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a1.4 1.4 0 0 1 0 2Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+              </span>
+              <h3 class="text-sm font-extrabold text-petro-ink">Penanda di Info Lab</h3>
+            </div>
             <ul id="markLegend" class="mt-3 space-y-2.5 text-sm"></ul>
           </div>
           <div class="bg-white rounded-2xl border border-petro-border p-5">
-            <h3 class="text-sm font-extrabold text-petro-ink">Persiapan Umum</h3>
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-petro-blueTint text-petro-blue flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+              </span>
+              <h3 class="text-sm font-extrabold text-petro-ink">Persiapan Umum</h3>
+            </div>
             <ul class="mt-3 space-y-2.5 text-sm text-petro-muted">
               <li class="flex gap-2.5"><span class="text-petro-green font-bold shrink-0">&bull;</span><span>Puasa 8&ndash;12 jam untuk tes yang ditandai puasa. Air putih tawar tetap boleh.</span></li>
               <li class="flex gap-2.5"><span class="text-petro-green font-bold shrink-0">&bull;</span><span>Hindari alkohol dan olahraga berat sekitar 24 jam sebelum tes.</span></li>
               <li class="flex gap-2.5"><span class="text-petro-green font-bold shrink-0">&bull;</span><span>Bawa KTP untuk pendaftaran.</span></li>
               <li class="flex gap-2.5"><span class="text-petro-green font-bold shrink-0">&bull;</span><span>Beri tahu petugas obat, suplemen, atau jamu yang rutin dikonsumsi.</span></li>
             </ul>
+          </div>
+          <div class="bg-petro-green text-white rounded-2xl p-5 flex flex-col items-start gap-4">
+            <div>
+              <h3 class="text-sm font-extrabold">Belum yakin persiapannya?</h3>
+              <p class="mt-1.5 text-xs text-white/85 leading-relaxed">Tanyakan jenis tes dan persiapan yang tepat ke petugas laboratorium sebelum datang.</p>
+            </div>
+            <a href="https://wa.me/6285151997300?text=Halo%20Laboratorium%20RSPG%2C%20saya%20ingin%20bertanya%20soal%20persiapan%20pemeriksaan." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-petro-green text-xs font-bold hover:bg-petro-greenTint transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5a8.4 8.4 0 0 1-.9-3.8 8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>
+              Tanya via WA
+            </a>
+            <p class="mt-auto text-[11px] text-white/70">Dibalas setiap saat, layanan buka 24 jam.</p>
           </div>
         </div>
       </div>
@@ -181,7 +268,16 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-blue">FAQ</p>
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Pertanyaan Umum</h2>
-        <div id="faqList" class="mt-6 max-w-3xl space-y-3"></div>
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          <div id="faqList" class="lg:col-span-2 space-y-3"></div>
+          <div class="bg-white rounded-2xl border border-petro-border p-5">
+            <h3 class="text-sm font-extrabold text-petro-ink">Masih ada pertanyaan?</h3>
+            <p class="mt-1.5 text-xs text-petro-muted leading-relaxed">Petugas laboratorium siap membantu setiap hari, 24 jam.</p>
+            <a href="https://wa.me/6285151997300?text=Halo%20Laboratorium%20RSPG%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-xs font-bold transition-colors">Chat WhatsApp</a>
+            <p class="mt-4 text-xs text-petro-muted">Telepon RS</p>
+            <p class="text-sm font-extrabold text-petro-ink tabular-nums">(031) 3978658</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -190,7 +286,7 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-blue">Kontak</p>
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Hubungi Laboratorium RSPG</h2>
-        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-petro-surface rounded-2xl border border-petro-border p-5">
             <p class="text-xs font-bold uppercase tracking-wider text-petro-muted">WhatsApp / Pendaftaran</p>
             <a href="https://wa.me/6285151997300" target="_blank" rel="noopener noreferrer" class="mt-1.5 block text-lg font-extrabold text-petro-green hover:underline tabular-nums">0851-5199-7300</a>
@@ -204,25 +300,57 @@
             <p class="mt-1.5 text-lg font-extrabold text-petro-ink">Buka 24 Jam</p>
             <p class="text-xs font-semibold text-petro-muted">Termasuk hari Minggu</p>
           </div>
+          <div class="bg-petro-surface rounded-2xl border border-petro-border p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-petro-muted">Alamat</p>
+            <p class="mt-1.5 text-sm font-extrabold text-petro-ink leading-snug">Jl. Jenderal Ahmad Yani No. 69, Gresik</p>
+            <a href="https://maps.google.com/?q=RS+Petrokimia+Gresik" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-xs font-bold text-petro-green hover:underline">Lihat peta</a>
+          </div>
         </div>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="https://wa.me/6285151997300?text=Halo%20Laboratorium%20RSPG%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-sm font-bold transition-colors">Chat WhatsApp</a>
           <a href="https://skriningdigital.rspetrokimiagresik.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white hover:bg-petro-greenTint border border-petro-border text-petro-ink text-sm font-bold transition-colors">Skrining Digital</a>
+        </div>
+        <div class="mt-6 rounded-2xl border border-petro-border overflow-hidden bg-petro-surface">
+          <iframe title="Peta lokasi RS Petrokimia Gresik" src="https://maps.google.com/maps?q=RS%20Petrokimia%20Gresik&output=embed" width="100%" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="block w-full border-0"></iframe>
         </div>
       </div>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-petro-ink text-slate-300 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <p class="text-base font-extrabold text-white">RS Petrokimia Gresik</p>
-        <p class="text-xs font-semibold text-petro-green">PT Petro Graha Medika &bull; Sahabat Menuju Sehat</p>
+  <footer class="bg-petro-ink text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <span class="bg-white rounded-xl px-2.5 py-1.5 shrink-0"><img src="assets/rspg-logo.png" alt="Logo RS Petrokimia Gresik" class="h-7 w-auto" /></span>
+          <div>
+            <p class="text-base font-extrabold text-white leading-tight">RS Petrokimia Gresik</p>
+            <p class="text-xs font-semibold text-emerald-300">PT Petro Graha Medika &bull; Sahabat Menuju Sehat</p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-slate-400 leading-relaxed max-w-sm">Jl. Jenderal Ahmad Yani No. 69, Gresik, Jawa Timur 61161</p>
+        <p class="mt-1 text-xs text-slate-400">Instagram <span class="text-slate-200">@rspetrokimiagresik_</span> &bull; Facebook <span class="text-slate-200">RS Petrokimia Gresik</span></p>
       </div>
-      <div class="text-xs text-slate-400 space-y-1 sm:text-right">
-        <p>Instagram: <span class="text-slate-200">@rspetrokimiagresik_</span> &bull; Facebook: <span class="text-slate-200">RS Petrokimia Gresik</span></p>
-        <p>&copy; 2026 RS Petrokimia Gresik. Tarif promo dapat berubah sesuai kebijakan RS.</p>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Halaman</p>
+        <ul class="mt-3 space-y-2 text-xs">
+          <li><button type="button" data-tab="info-lab" class="hover:text-white transition-colors">Info Lab</button></li>
+          <li><button type="button" data-tab="persiapan" class="hover:text-white transition-colors">Persiapan</button></li>
+          <li><button type="button" data-tab="promo" class="hover:text-white transition-colors">Promo</button></li>
+          <li><button type="button" data-tab="faq" class="hover:text-white transition-colors">FAQ</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Laboratorium</p>
+        <p class="mt-3 text-xs text-slate-300">Buka 24 jam, termasuk Minggu</p>
+        <a href="tel:+62313978658" class="mt-2 block text-xs font-bold text-white tabular-nums hover:text-petro-green">(031) 3978658</a>
+        <a href="https://wa.me/6285151997300" target="_blank" rel="noopener noreferrer" class="mt-1 block text-xs font-bold text-white tabular-nums hover:text-petro-green">0851-5199-7300</a>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <p class="text-[11px] text-slate-500">&copy; 2026 RS Petrokimia Gresik. Tarif promo dapat berubah sesuai kebijakan RS.</p>
+        <a href="admin.html" class="text-[11px] text-slate-500 hover:text-slate-300 transition-colors">Menu Developer</a>
       </div>
     </div>
   </footer>
@@ -298,7 +426,7 @@
           const m = p.m && marks[p.m] ? '<sup class="font-extrabold text-petro-green">' + esc(p.m) + '</sup> ' : '';
           return '<li class="flex gap-2 text-sm text-petro-muted"><span class="text-petro-green font-bold shrink-0">&bull;</span><span>' + m + esc(p.t) + '</span></li>';
         }).join('');
-        const abbr = t.abbr ? '<span class="text-xs font-semibold text-petro-muted">' + esc(t.abbr) + '</span>' : '';
+        const abbr = t.abbr && t.name.toLowerCase().indexOf(t.abbr.toLowerCase()) === -1 ? '<span class="text-xs font-semibold text-petro-muted">' + esc(t.abbr) + '</span>' : '';
 
         return '<details class="group bg-white rounded-xl border border-petro-border overflow-hidden">' +
           '<summary class="list-none cursor-pointer select-none px-4 py-3.5 flex items-start justify-between gap-3 hover:bg-petro-surface">' +
@@ -326,6 +454,9 @@
         if (!container) return;
 
         const q = state.search.trim().toLowerCase();
+        const activeTests = state.tests.filter(function (t) { return t.active || t.active === undefined; });
+        const heroCount = document.getElementById('heroTestCount');
+        if (heroCount) heroCount.textContent = String(activeTests.length);
         const filtered = state.tests.filter(function (t) {
           if (!t.active && t.active !== undefined) return false;
           if (!q) return true;
@@ -342,8 +473,8 @@
         container.innerHTML = groups.map(function (g) {
           return '<div>' +
             '<div class="mb-3">' +
-              '<h3 class="text-base font-extrabold text-petro-ink">' + esc(g.id) + ' <span class="text-xs font-bold text-petro-muted">(' + g.items.length + ')</span></h3>' +
-              (g.desc ? '<p class="text-xs text-petro-muted mt-0.5">' + esc(g.desc) + '</p>' : '') +
+              '<h3 class="flex items-center gap-2 text-base font-extrabold text-petro-ink">' + esc(g.id) + ' <span class="px-2 py-0.5 rounded-full bg-petro-greenTint text-petro-green text-[11px] font-bold">' + g.items.length + '</span></h3>' +
+              (g.desc ? '<p class="text-xs text-petro-muted mt-1">' + esc(g.desc) + '</p>' : '') +
             '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + g.items.map(function (t) { return cardMarkup(t, state.marks); }).join('') + '</div>' +
           '</div>';
@@ -354,7 +485,7 @@
         const el = document.getElementById('markLegend');
         if (!el) return;
         el.innerHTML = Object.keys(state.marks).map(function (m) {
-          return '<li class="flex gap-2.5"><span class="w-7 shrink-0 text-center rounded-lg bg-petro-greenTint text-petro-green text-xs font-extrabold py-0.5">' + esc(m) + '</span><span><strong class="text-petro-ink">' + esc(state.marks[m].label) + '</strong><span class="text-petro-muted"> &mdash; ' + esc(state.marks[m].desc) + '</span></span></li>';
+          return '<li class="flex gap-2.5"><span class="w-8 self-start shrink-0 text-center rounded-lg bg-petro-green text-white text-lg font-extrabold leading-7">' + esc(m) + '</span><span><strong class="text-petro-ink">' + esc(state.marks[m].label) + '</strong><span class="text-petro-muted"> &mdash; ' + esc(state.marks[m].desc) + '</span></span></li>';
         }).join('');
       }
 
@@ -362,7 +493,9 @@
         const grid = document.getElementById('promoGrid');
         if (!grid) return;
         grid.innerHTML = state.promos.map(function (p) {
-          return '<article class="bg-white rounded-2xl border border-petro-border p-5 flex flex-col shadow-sm">' +
+          const img = p.img ? '<div class="aspect-[4/5] bg-petro-surface overflow-hidden"><img src="' + esc(/^(https?:|assets\/)/.test(p.img) ? p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800') + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-contain" /></div>' : '';
+          return '<article class="bg-white rounded-2xl border border-petro-border overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">' + img +
+            '<div class="p-5 flex flex-col flex-1">' +
             (p.badge ? '<span class="self-start px-2.5 py-0.5 rounded-full bg-petro-greenTint text-petro-green text-[11px] font-bold">' + esc(p.badge) + '</span>' : '') +
             '<h3 class="mt-2 text-base font-extrabold text-petro-ink leading-snug">' + esc(p.name) + '</h3>' +
             '<ul class="mt-3 space-y-1.5 text-xs text-petro-muted flex-1">' + (p.items || []).map(function (it) {
@@ -374,7 +507,7 @@
                 '<p class="text-base font-extrabold text-petro-green">' + esc(p.price) + '</p>' +
               '</div>' +
               '<a href="https://wa.me/6285151997300?text=' + encodeURIComponent('Halo Laboratorium RSPG, saya ingin bertanya mengenai ' + p.name + '.') + '" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-xs font-bold transition-colors">Tanya WA</a>' +
-            '</div>' +
+            '</div></div>' +
           '</article>';
         }).join('');
       }
@@ -404,9 +537,9 @@
           const on = btn.getAttribute('data-tab') === id;
           btn.setAttribute('aria-selected', on ? 'true' : 'false');
           btn.classList.toggle('text-petro-green', on);
-          btn.classList.toggle('border-petro-green', on);
+          btn.classList.toggle('bg-petro-greenTint', on);
           btn.classList.toggle('text-petro-muted', !on);
-          btn.classList.toggle('border-transparent', !on);
+          btn.classList.toggle('bg-transparent', !on);
         });
         if (!opts || opts.updateHash !== false) history.replaceState(null, '', '#' + id);
         if (!opts || opts.scroll !== false) window.scrollTo(0, 0);
