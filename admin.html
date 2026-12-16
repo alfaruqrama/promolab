@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Menu Developer — Laboratorium RSPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="defaults.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    summary::-webkit-details-marker { display: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div>
+        <p class="text-sm font-extrabold">Menu Developer</p>
+        <p class="text-[11px] font-semibold text-slate-500">Laboratorium RS Petrokimia Gresik</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100">Lihat Halaman</a>
+        <button id="logoutBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginView" class="max-w-sm mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <h1 class="text-lg font-extrabold">Masuk Admin</h1>
+      <p class="text-xs text-slate-500 mt-1">Masukkan user dan password admin.</p>
+      <form id="loginForm" class="mt-5 space-y-3">
+        <div>
+          <label for="loginUser" class="block text-xs font-bold text-slate-600 mb-1">User</label>
+          <input id="loginUser" name="user" type="text" autocomplete="username" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-600" />
+        </div>
+        <div>
+          <label for="loginPass" class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+          <input id="loginPass" name="pass" type="password" autocomplete="current-password" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-600" />
+        </div>
+        <p id="loginError" class="hidden text-xs font-semibold text-red-600"></p>
+        <button type="submit" id="loginBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="appView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+      <button type="button" data-tab="tests" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white">Tes Lab</button>
+      <button type="button" data-tab="theme" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Warna UI</button>
+    </div>
+
+    <div id="testsTab">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Daftar Tes Lab</h2>
+          <p id="testsCount" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="addTestBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">+ Tambah Tes</button>
+      </div>
+
+      <div id="testFormWrap" class="hidden bg-white rounded-2xl border border-slate-200 p-5 mb-6 shadow-sm">
+        <h3 id="testFormTitle" class="text-base font-extrabold">Tambah Tes</h3>
+        <form id="testForm" class="mt-4 space-y-4">
+          <input type="hidden" id="tfId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="tfName" class="block text-xs font-bold text-slate-600 mb-1">Nama tes</label>
+              <input id="tfName" type="text" required maxlength="120" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label for="tfAbbr" class="block text-xs font-bold text-slate-600 mb-1">Singkatan / nama lain</label>
+              <input id="tfAbbr" type="text" maxlength="120" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label for="tfGroup" class="block text-xs font-bold text-slate-600 mb-1">Kelompok</label>
+              <input id="tfGroup" type="text" required list="groupOptions" maxlength="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+              <datalist id="groupOptions"></datalist>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="tfSort" class="block text-xs font-bold text-slate-600 mb-1">Urutan</label>
+                <input id="tfSort" type="number" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm tabular-nums" />
+              </div>
+              <div class="flex items-end pb-1.5">
+                <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700">
+                  <input id="tfActive" type="checkbox" checked class="w-4 h-4 accent-emerald-600" /> Tampil di halaman
+                </label>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label for="tfDefinition" class="block text-xs font-bold text-slate-600 mb-1">Definisi (bahasa awam)</label>
+            <textarea id="tfDefinition" rows="3" maxlength="4000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p class="text-xs font-bold text-slate-600">Persiapan</p>
+              <button id="addPrepBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100">+ Baris</button>
+            </div>
+            <div id="prepRows" class="space-y-2"></div>
+          </div>
+          <p id="testFormError" class="hidden text-xs font-semibold text-red-600"></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" id="testSaveBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Simpan</button>
+            <button type="button" id="testCancelBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-100">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-4 py-3 font-bold">Urutan</th>
+                <th class="px-4 py-3 font-bold">Nama</th>
+                <th class="px-4 py-3 font-bold">Kelompok</th>
+                <th class="px-4 py-3 font-bold">Status</th>
+                <th class="px-4 py-3 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="testsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="themeTab" class="hidden">
+      <h2 class="text-lg font-extrabold">Warna UI</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Ubah warna utama halaman. Perubahan tersimpan berlaku untuk semua pengunjung.</p>
+      <div id="themeGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <p id="themeError" class="hidden mt-3 text-xs font-semibold text-red-600"></p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button id="themeSaveBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Simpan Warna</button>
+        <button id="themeResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-100">Reset ke Default</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (function () {
+      const DEFAULTS = window.LAB_DEFAULTS || { groups: [], marks: {}, tests: [], theme: {}, promos: [] };
+      // ponytail: ganti setelah deploy Worker; kosong = coba origin yang sama.
+      const API_BASE = 'https://lab-rspg-api.TBD.workers.dev';
+      const TOKEN_KEY = 'labrspg_admin_token';
+      const THEME_FIELDS = [
+        ['green', 'Warna utama (tombol, aksen)'],
+        ['greenHover', 'Warna utama saat hover'],
+        ['greenTint', 'Latar aksen muda'],
+        ['blue', 'Warna sekunder (label)'],
+        ['blueTint', 'Latar sekunder muda'],
+        ['orange', 'Warna aksen ketiga'],
+        ['ink', 'Warna teks utama'],
+        ['muted', 'Warna teks sekunder'],
+        ['surface', 'Latar section'],
+        ['border', 'Warna garis tepi']
+      ];
+      const MARK_OPTIONS = [['', 'Tanpa penanda'], ['*', '* Puasa'], ['**', '** Sampel khusus'], ['***', '*** Tanya soal obat'], ['†', '† Pantangan lain']];
+
+      let tests = [];
+      let themeInputs = {};
+
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.add('hidden'); }, 2400);
+      }
+
+      function getToken() {
+        return sessionStorage.getItem(TOKEN_KEY) || '';
+      }
+
+      function authHeaders(extra) {
+        return Object.assign({ 'Authorization': 'Bearer ' + getToken() }, extra || {});
+      }
+
+      async function api(path, options) {
+        if (API_BASE.indexOf('TBD') !== -1) throw new Error('API_BASE belum diatur.');
+        const opts = Object.assign({}, options || {});
+        opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+        const res = await fetch(API_BASE + path, opts);
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (res.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          showLogin();
+          throw new Error('Sesi habis. Silakan masuk kembali.');
+        }
+        if (!res.ok) throw new Error((data && data.error) || ('Gagal memuat (' + res.status + ')'));
+        return data;
+      }
+
+      function showLogin() {
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('appView').classList.add('hidden');
+        document.getElementById('logoutBtn').classList.add('hidden');
+      }
+
+      function showApp() {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        loadTests();
+        renderThemeForm();
+        loadTheme();
+      }
+
+      async function loadTests() {
+        try {
+          const data = await api('/api/tests?all=1', { headers: authHeaders() });
+          tests = data.tests || [];
+          renderTestsTable();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      function renderTestsTable() {
+        const tbody = document.getElementById('testsTbody');
+        document.getElementById('testsCount').textContent = tests.length + ' tes; ' + tests.filter(function (t) { return t.active; }).length + ' tampil di halaman.';
+        tbody.innerHTML = tests.map(function (t) {
+          return '<tr class="border-t border-slate-100 align-top">' +
+            '<td class="px-4 py-3 tabular-nums text-slate-500">' + esc(t.sort_order) + '</td>' +
+            '<td class="px-4 py-3"><p class="font-bold text-slate-900">' + esc(t.name) + '</p>' + (t.abbr ? '<p class="text-xs text-slate-500">' + esc(t.abbr) + '</p>' : '') + '</td>' +
+            '<td class="px-4 py-3 text-slate-600">' + esc(t.group_name) + '</td>' +
+            '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (t.active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500') + '">' + (t.active ? 'Tampil' : 'Disembunyikan') + '</span></td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" data-edit="' + t.id + '" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100">Edit</button> <button type="button" data-del="' + t.id + '" class="px-2.5 py-1.5 rounded-lg border border-red-200 text-xs font-bold text-red-600 hover:bg-red-50">Hapus</button></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderGroupOptions() {
+        const list = document.getElementById('groupOptions');
+        list.innerHTML = (DEFAULTS.groups || []).map(function (g) {
+          return '<option value="' + esc(g.id) + '"></option>';
+        }).join('');
+      }
+
+      function makePrepRow(p) {
+        const row = document.createElement('div');
+        row.className = 'prep-row flex flex-col sm:flex-row gap-2';
+        row.innerHTML = '<select class="prep-mark shrink-0 px-2.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">' +
+          MARK_OPTIONS.map(function (o) {
+            return '<option value="' + esc(o[0]) + '"' + ((p.m || '') === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+          }).join('') + '</select>' +
+          '<input type="text" class="prep-text flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Teks persiapan" value="' + esc(p.t || '') + '" />' +
+          '<button type="button" class="prep-remove shrink-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">Hapus</button>';
+        row.querySelector('.prep-remove').addEventListener('click', function () { row.remove(); });
+        return row;
+      }
+
+      function openTestForm(test) {
+        const wrap = document.getElementById('testFormWrap');
+        wrap.classList.remove('hidden');
+        document.getElementById('testFormTitle').textContent = test ? 'Edit Tes' : 'Tambah Tes';
+        document.getElementById('tfId').value = test ? test.id : '';
+        document.getElementById('tfName').value = test ? test.name : '';
+        document.getElementById('tfAbbr').value = test ? (test.abbr || '') : '';
+        document.getElementById('tfGroup').value = test ? test.group_name : '';
+        document.getElementById('tfDefinition').value = test ? (test.definition || '') : '';
+        document.getElementById('tfSort').value = test ? test.sort_order : 0;
+        document.getElementById('tfActive').checked = test ? !!test.active : true;
+        const rows = document.getElementById('prepRows');
+        rows.innerHTML = '';
+        (test && test.prep && test.prep.length ? test.prep : [{ t: '' }]).forEach(function (p) {
+          rows.appendChild(makePrepRow(p));
+        });
+        document.getElementById('testFormError').classList.add('hidden');
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function closeTestForm() {
+        document.getElementById('testFormWrap').classList.add('hidden');
+      }
+
+      document.getElementById('addPrepBtn').addEventListener('click', function () {
+        document.getElementById('prepRows').appendChild(makePrepRow({ t: '' }));
+      });
+
+      document.getElementById('addTestBtn').addEventListener('click', function () { openTestForm(null); });
+      document.getElementById('testCancelBtn').addEventListener('click', closeTestForm);
+
+      document.getElementById('testsTbody').addEventListener('click', function (ev) {
+        const editId = ev.target.getAttribute('data-edit');
+        const delId = ev.target.getAttribute('data-del');
+        if (editId) {
+          const t = tests.find(function (x) { return x.id === Number(editId); });
+          if (t) openTestForm(t);
+        }
+        if (delId) {
+          const t = tests.find(function (x) { return x.id === Number(delId); });
+          if (!t) return;
+          if (!window.confirm('Hapus tes "' + t.name + '"? Tindakan ini tidak bisa dibatalkan.')) return;
+          api('/api/tests/' + t.id, { method: 'DELETE', headers: authHeaders() })
+            .then(function () { toast('Tes dihapus.'); loadTests(); })
+            .catch(function (e) { toast(e.message); });
+        }
+      });
+
+      document.getElementById('testForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const errEl = document.getElementById('testFormError');
+        errEl.classList.add('hidden');
+        const prep = Array.from(document.querySelectorAll('#prepRows .prep-row')).map(function (row) {
+          const m = row.querySelector('.prep-mark').value;
+          const t = row.querySelector('.prep-text').value.trim();
+          return t ? (m ? { m: m, t: t } : { t: t }) : null;
+        }).filter(Boolean);
+        const payload = {
+          name: document.getElementById('tfName').value.trim(),
+          abbr: document.getElementById('tfAbbr').value.trim(),
+          group_name: document.getElementById('tfGroup').value.trim(),
+          definition: document.getElementById('tfDefinition').value.trim(),
+          prep: prep,
+          sort_order: Number(document.getElementById('tfSort').value || 0),
+          active: document.getElementById('tfActive').checked ? 1 : 0
+        };
+        const id = document.getElementById('tfId').value;
+        try {
+          if (id) {
+            await api('/api/tests/' + id, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+            toast('Tes diperbarui.');
+          } else {
+            await api('/api/tests', { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+            toast('Tes ditambahkan.');
+          }
+          closeTestForm();
+          loadTests();
+        } catch (e) {
+          errEl.textContent = e.message;
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      function hexToRgb(hex) {
+        const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || ''));
+        if (!m) return null;
+        return parseInt(m[1], 16) + ' ' + parseInt(m[2], 16) + ' ' + parseInt(m[3], 16);
+      }
+
+      function previewTheme(theme) {
+        const root = document.documentElement;
+        Object.keys(theme).forEach(function (k) {
+          const rgb = hexToRgb(theme[k]);
+          if (rgb) root.style.setProperty('--c-' + k, rgb);
+        });
+      }
+
+      function renderThemeForm() {
+        const grid = document.getElementById('themeGrid');
+        grid.innerHTML = THEME_FIELDS.map(function (f) {
+          const key = f[0];
+          return '<div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3">' +
+            '<input type="color" data-theme-color="' + key + '" value="' + esc(DEFAULTS.theme[key] || '#000000') + '" class="w-11 h-11 rounded-lg border border-slate-200 cursor-pointer bg-white p-0.5" aria-label="' + esc(f[1]) + '" />' +
+            '<div class="min-w-0 flex-1">' +
+              '<label for="theme_' + key + '" class="block text-xs font-bold text-slate-700">' + esc(f[1]) + '</label>' +
+              '<input id="theme_' + key + '" data-theme-hex="' + key + '" type="text" maxlength="7" value="' + esc(DEFAULTS.theme[key] || '#000000') + '" class="mt-1 w-28 px-2 py-1 rounded-lg border border-slate-200 text-xs font-mono uppercase" />' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        themeInputs = {};
+        grid.querySelectorAll('[data-theme-hex]').forEach(function (el) {
+          themeInputs[el.getAttribute('data-theme-hex')] = el;
+        });
+        grid.querySelectorAll('[data-theme-color]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const key = el.getAttribute('data-theme-color');
+            themeInputs[key].value = el.value.toUpperCase();
+            previewTheme(collectTheme());
+          });
+        });
+        grid.querySelectorAll('[data-theme-hex]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const key = el.getAttribute('data-theme-hex');
+            const val = el.value.trim();
+            if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+              const picker = grid.querySelector('[data-theme-color="' + key + '"]');
+              if (picker) picker.value = val;
+              previewTheme(collectTheme());
+            }
+          });
+        });
+      }
+
+      function collectTheme() {
+        const theme = {};
+        Object.keys(themeInputs).forEach(function (k) {
+          theme[k] = themeInputs[k].value.trim().toUpperCase();
+        });
+        return theme;
+      }
+
+      function setThemeInputs(theme) {
+        Object.keys(themeInputs).forEach(function (k) {
+          if (!theme[k]) return;
+          themeInputs[k].value = String(theme[k]).toUpperCase();
+          const picker = document.querySelector('[data-theme-color="' + k + '"]');
+          if (picker) picker.value = String(theme[k]).toLowerCase();
+        });
+      }
+
+      async function loadTheme() {
+        try {
+          const data = await api('/api/theme');
+          if (data && data.theme) {
+            setThemeInputs(data.theme);
+            previewTheme(data.theme);
+          }
+        } catch (e) {
+          // tetap pakai default di form
+        }
+      }
+
+      document.getElementById('themeResetBtn').addEventListener('click', function () {
+        setThemeInputs(DEFAULTS.theme);
+        previewTheme(DEFAULTS.theme);
+        toast('Warna dikembalikan ke default (belum disimpan).');
+      });
+
+      document.getElementById('themeSaveBtn').addEventListener('click', async function () {
+        const errEl = document.getElementById('themeError');
+        errEl.classList.add('hidden');
+        const theme = collectTheme();
+        for (const k in theme) {
+          if (!/^#[0-9A-F]{6}$/.test(theme[k])) {
+            errEl.textContent = 'Format warna tidak valid: ' + k + ' (gunakan #RRGGBB).';
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+        try {
+          const data = await api('/api/theme', { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ theme: theme }) });
+          if (data && data.theme) {
+            setThemeInputs(data.theme);
+            previewTheme(data.theme);
+          }
+          toast('Warna disimpan.');
+        } catch (e) {
+          errEl.textContent = e.message;
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-slate-900', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-slate-200', !active);
+            b.classList.toggle('text-slate-700', !active);
+          });
+          document.getElementById('testsTab').classList.toggle('hidden', tab !== 'tests');
+          document.getElementById('themeTab').classList.toggle('hidden', tab !== 'theme');
+        });
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const errEl = document.getElementById('loginError');
+        errEl.classList.add('hidden');
+        try {
+          const data = await api('/api/login', {
+            method: 'POST',
+            body: JSON.stringify({
+              user: document.getElementById('loginUser').value,
+              pass: document.getElementById('loginPass').value
+            })
+          });
+          sessionStorage.setItem(TOKEN_KEY, data.token);
+          document.getElementById('loginPass').value = '';
+          showApp();
+        } catch (e) {
+          errEl.textContent = e.message;
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        sessionStorage.removeItem(TOKEN_KEY);
+        showLogin();
+      });
+
+      renderGroupOptions();
+      previewTheme(DEFAULTS.theme);
+
+      if (getToken()) showApp();
+      else showLogin();
+    })();
+  </script>
+</body>
+</html>
