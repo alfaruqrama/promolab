@@ -2395,7 +2395,7 @@
     function buildPromoThumbMarkup(pkg, compact = false) {
       const sources = getPackageImageSources(pkg);
       const encodedSources = JSON.stringify(sources).replace(/"/g, '&quot;');
-      const hClass = compact ? 'h-32' : 'h-40';
+      const hClass = compact ? 'h-32' : 'h-72';
       const discount = getDiscountPercent(pkg.price, pkg.oldPrice);
 
       return `
@@ -2409,7 +2409,7 @@
               data-sources="${encodedSources}"
               data-src-idx="0"
               onerror="handleImgFallback(this)"
-              class="w-full h-full object-contain transition-transform duration-500 group-hover/img:scale-105"
+              class="w-full h-full object-contain"
             />
           ` : ''}
           <div class="${sources.length > 0 ? 'hidden' : ''} absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
