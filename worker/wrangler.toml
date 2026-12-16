@@ -5,4 +5,4 @@ compatibility_date = "2026-12-16"
 [[d1_databases]]
 binding = "DB"
 database_name = "lab-rspg-db"
-database_id = "TBD"
+database_id = "a29a9dd3-b76b-4872-8093-475e7b4f369a"
