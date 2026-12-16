@@ -2691,17 +2691,22 @@
       const cardMarkup = (entry) => {
         const badges = [...new Set(entry.prep.map((p) => p.m).filter(Boolean))];
         return `
-          <article class="bg-petro-surface/60 rounded-2xl border border-petro-border p-5 flex flex-col">
-            <h3 class="text-base font-extrabold text-petro-ink leading-snug mb-2">${entry.name}${entry.abbr ? ` <span class="text-xs font-bold text-petro-green">(${entry.abbr})</span>` : ''}</h3>
-            ${badges.length ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${badges.map((mark) => `<span class="px-2 py-0.5 rounded-full bg-petro-greenTint text-petro-green text-[11px] font-bold"><sup>${mark}</sup> ${LAB_PREP_MARKS[mark].label}</span>`).join('')}</div>` : ''}
-            <p class="text-sm text-petro-muted leading-relaxed">${entry.definition}</p>
+          <details class="group bg-petro-surface/60 rounded-2xl border border-petro-border p-5">
+            <summary class="flex items-start justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <div>
+                <h3 class="text-base font-extrabold text-petro-ink leading-snug">${entry.name}${entry.abbr ? ` <span class="text-xs font-bold text-petro-green">(${entry.abbr})</span>` : ''}</h3>
+                ${badges.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${badges.map((mark) => `<span class="px-2 py-0.5 rounded-full bg-petro-greenTint text-petro-green text-[11px] font-bold"><sup>${mark}</sup> ${LAB_PREP_MARKS[mark].label}</span>`).join('')}</div>` : ''}
+              </div>
+              <svg class="w-5 h-5 shrink-0 mt-0.5 text-petro-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
             <div class="mt-3 pt-3 border-t border-petro-border/70">
-              <p class="text-xs font-bold text-petro-ink mb-1.5">Persiapan</p>
+              <p class="text-sm text-petro-muted leading-relaxed">${entry.definition}</p>
+              <p class="text-xs font-bold text-petro-ink mt-3 mb-1.5">Persiapan</p>
               <ul class="space-y-1.5">
                 ${entry.prep.map((p) => `<li class="text-xs sm:text-sm text-petro-muted leading-relaxed">${p.m ? `<sup class="font-bold text-petro-green mr-1">${p.m}</sup>` : '• '}${p.t}</li>`).join('')}
               </ul>
             </div>
-          </article>
+          </details>
         `;
       };
 
