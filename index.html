@@ -77,29 +77,32 @@
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-petro-border">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#atas" class="flex items-center gap-2.5 min-w-0">
+      <button type="button" data-tab="beranda" class="flex items-center gap-2.5 min-w-0 text-left" aria-label="Beranda">
         <span class="w-9 h-9 rounded-xl bg-petro-green text-white flex items-center justify-center font-extrabold text-sm shrink-0">L</span>
         <span class="leading-tight min-w-0">
           <span class="block text-sm font-extrabold text-petro-ink truncate">Laboratorium RSPG</span>
           <span class="block text-[11px] font-semibold text-petro-muted truncate">RS Petrokimia Gresik</span>
         </span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-petro-muted" aria-label="Navigasi Utama">
-        <a href="#info-lab" class="hover:text-petro-green transition-colors">Info Lab</a>
-        <a href="#persiapan" class="hover:text-petro-green transition-colors">Persiapan</a>
-        <a href="#promo" class="hover:text-petro-green transition-colors">Promo</a>
-        <a href="#faq" class="hover:text-petro-green transition-colors">FAQ</a>
-        <a href="#kontak" class="hover:text-petro-green transition-colors">Kontak</a>
-      </nav>
+      </button>
       <a href="https://wa.me/6285151997300?text=Halo%20Laboratorium%20RSPG%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center px-4 py-2 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-xs sm:text-sm font-bold transition-colors">
         Tanya via WA
       </a>
     </div>
+    <nav id="tabBar" role="tablist" aria-label="Menu halaman" class="border-t border-petro-border bg-white">
+      <div class="max-w-6xl mx-auto px-2 sm:px-6 flex gap-1 overflow-x-auto">
+        <button type="button" role="tab" data-tab="beranda" aria-selected="true" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Beranda</button>
+        <button type="button" role="tab" data-tab="info-lab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Info Lab</button>
+        <button type="button" role="tab" data-tab="persiapan" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Persiapan</button>
+        <button type="button" role="tab" data-tab="promo" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Promo</button>
+        <button type="button" role="tab" data-tab="faq" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">FAQ</button>
+        <button type="button" role="tab" data-tab="kontak" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2.5 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-petro-muted hover:text-petro-green transition-colors">Kontak</button>
+      </div>
+    </nav>
   </header>
 
   <main id="atas">
     <!-- HERO -->
-    <section class="bg-petro-surface border-b border-petro-border">
+    <section data-tab-panel="beranda" role="tabpanel" aria-label="Beranda" class="bg-petro-surface border-b border-petro-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-green">Layanan Laboratorium &bull; Buka 24 Jam</p>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-petro-ink tracking-tight leading-tight max-w-2xl">
@@ -109,14 +112,14 @@
           Kenali pemeriksaan lab, siapkan diri sebelum datang, dan lihat promo lab yang sedang berlaku.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="#info-lab" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-sm font-bold transition-colors">Lihat Info Lab</a>
-          <a href="#promo" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white hover:bg-petro-greenTint border border-petro-border text-petro-ink text-sm font-bold transition-colors">Lihat Promo Lab</a>
+          <button type="button" data-tab="info-lab" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-petro-green hover:bg-petro-greenHover text-white text-sm font-bold transition-colors">Lihat Info Lab</button>
+          <button type="button" data-tab="promo" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white hover:bg-petro-greenTint border border-petro-border text-petro-ink text-sm font-bold transition-colors">Lihat Promo Lab</button>
         </div>
       </div>
     </section>
 
     <!-- INFO LAB -->
-    <section id="info-lab" class="py-12 sm:py-14 bg-white border-b border-petro-border scroll-mt-16">
+    <section id="info-lab" data-tab-panel="info-lab" role="tabpanel" aria-label="Info Lab" class="hidden py-12 sm:py-14 bg-white border-b border-petro-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div class="max-w-2xl">
@@ -138,7 +141,7 @@
     </section>
 
     <!-- PERSIAPAN LAB -->
-    <section id="persiapan" class="py-12 sm:py-14 bg-petro-surface border-b border-petro-border scroll-mt-16">
+    <section id="persiapan" data-tab-panel="persiapan" role="tabpanel" aria-label="Persiapan" class="hidden py-12 sm:py-14 bg-petro-surface border-b border-petro-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-blue">Persiapan Lab</p>
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Persiapan Sebelum Pemeriksaan</h2>
@@ -163,7 +166,7 @@
     </section>
 
     <!-- PROMO LAB -->
-    <section id="promo" class="py-12 sm:py-14 bg-white border-b border-petro-border scroll-mt-16">
+    <section id="promo" data-tab-panel="promo" role="tabpanel" aria-label="Promo" class="hidden py-12 sm:py-14 bg-white border-b border-petro-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-blue">Promo Lab</p>
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Promo Pemeriksaan Laboratorium</h2>
@@ -174,7 +177,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="py-12 sm:py-14 bg-petro-surface border-b border-petro-border scroll-mt-16">
+    <section id="faq" data-tab-panel="faq" role="tabpanel" aria-label="FAQ" class="hidden py-12 sm:py-14 bg-petro-surface border-b border-petro-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-blue">FAQ</p>
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Pertanyaan Umum</h2>
@@ -183,7 +186,7 @@
     </section>
 
     <!-- KONTAK -->
-    <section id="kontak" class="py-12 sm:py-14 bg-white scroll-mt-16">
+    <section id="kontak" data-tab-panel="kontak" role="tabpanel" aria-label="Kontak" class="hidden py-12 sm:py-14 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-xs font-bold uppercase tracking-wider text-petro-blue">Kontak</p>
         <h2 class="mt-1 text-2xl font-extrabold text-petro-ink tracking-tight">Hubungi Laboratorium RSPG</h2>
@@ -390,6 +393,33 @@
         }).join('');
       }
 
+      const TAB_IDS = ['beranda', 'info-lab', 'persiapan', 'promo', 'faq', 'kontak'];
+
+      function switchTab(id, opts) {
+        if (TAB_IDS.indexOf(id) === -1) id = 'beranda';
+        document.querySelectorAll('[data-tab-panel]').forEach(function (panel) {
+          panel.classList.toggle('hidden', panel.getAttribute('data-tab-panel') !== id);
+        });
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const on = btn.getAttribute('data-tab') === id;
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          btn.classList.toggle('text-petro-green', on);
+          btn.classList.toggle('border-petro-green', on);
+          btn.classList.toggle('text-petro-muted', !on);
+          btn.classList.toggle('border-transparent', !on);
+        });
+        if (!opts || opts.updateHash !== false) history.replaceState(null, '', '#' + id);
+        if (!opts || opts.scroll !== false) window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(function (el) {
+        el.addEventListener('click', function () { switchTab(el.getAttribute('data-tab')); });
+      });
+
+      window.addEventListener('hashchange', function () {
+        switchTab((location.hash || '').replace('#', ''), { updateHash: false });
+      });
+
       const searchInput = document.getElementById('labSearch');
       if (searchInput) {
         searchInput.addEventListener('input', function () {
@@ -402,6 +432,7 @@
       renderLab();
       renderPromos();
       renderFaq();
+      switchTab(TAB_IDS.indexOf((location.hash || '').replace('#', '')) !== -1 ? location.hash.replace('#', '') : 'beranda', { updateHash: false, scroll: false });
 
       if (API_BASE.indexOf('TBD') !== -1) {
         const srcNote = document.getElementById('labSourceNote');
