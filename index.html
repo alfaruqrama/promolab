@@ -440,7 +440,9 @@
       }
 
       let state = {
-        tests: DEFAULTS.tests || [],
+        tests: (DEFAULTS.tests || []).map(function (t) {
+          return Object.assign({}, t, { prep: (t.prep || []).map(function (p) { return p.m === '†' ? Object.assign({}, p, { m: '!' }) : p; }) });
+        }),
         groups: DEFAULTS.groups || [],
         marks: DEFAULTS.marks || {},
         promos: DEFAULTS.promos || [],
@@ -660,7 +662,9 @@
         fetch(API_BASE + '/api/theme').then(function (r) { if (!r.ok) throw new Error('theme'); return r.json(); })
       ]).then(function (res) {
         if (res[0] && Array.isArray(res[0].tests)) {
-          state.tests = res[0].tests;
+          state.tests = res[0].tests.map(function (t) {
+            return Object.assign({}, t, { prep: (t.prep || []).map(function (p) { return p.m === '†' ? Object.assign({}, p, { m: '!' }) : p; }) });
+          });
           renderLab();
         }
         if (res[1] && res[1].theme) applyTheme(res[1].theme);

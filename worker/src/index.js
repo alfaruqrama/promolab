@@ -155,7 +155,7 @@ function normalizeTest(body) {
     abbr: String(body.abbr ?? '').trim(),
     group_name: String(body.group_name).trim(),
     definition: String(body.definition ?? '').trim(),
-    prep: JSON.stringify((body.prep || []).map((p) => (p.m ? { m: String(p.m), t: String(p.t).trim() } : { t: String(p.t).trim() }))),
+    prep: JSON.stringify((body.prep || []).map((p) => { const m = p.m === '†' ? '!' : (p.m ? String(p.m) : ''); return m ? { m, t: String(p.t).trim() } : { t: String(p.t).trim() }; })),
     sort_order: Number.isFinite(Number(body.sort_order)) ? Math.trunc(Number(body.sort_order)) : 0,
     active: body.active === 0 || body.active === false || body.active === '0' ? 0 : 1
   };

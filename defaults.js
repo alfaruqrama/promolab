@@ -70,7 +70,7 @@ window.LAB_DEFAULTS = {
       "label": "Tanya soal obat",
       "desc": "Tanyakan dulu ke dokter/petugas lab, jangan berhenti sendiri"
     },
-    "†": {
+    "!": {
       "label": "Pantangan lain",
       "desc": "Ada pantangan aktivitas, makanan, atau minuman tertentu"
     }
@@ -364,7 +364,7 @@ window.LAB_DEFAULTS = {
       "definition": "PSA adalah protein yang dihasilkan kelenjar prostat. Tes ini membantu skrining dan pemantauan kesehatan prostat, dengan catatan kadar dapat meningkat juga pada pembesaran prostat jinak atau peradangan.",
       "prep": [
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari ejakulasi, bersepeda lama, dan aktivitas yang menekan area prostat sekitar 24–48 jam sebelum tes, sesuai anjuran dokter."
         }
       ],
@@ -632,7 +632,7 @@ window.LAB_DEFAULTS = {
       "definition": "SGOT adalah enzim yang banyak ditemukan di hati, tetapi juga ada di jantung dan otot. Enzim ini dapat naik bila sel-sel tersebut rusak, sehingga tes SGOT membantu dokter menilai kondisi hati dan organ terkait.",
       "prep": [
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari olahraga berat dan alkohol sekitar 24 jam sebelum tes."
         },
         {
@@ -651,7 +651,7 @@ window.LAB_DEFAULTS = {
       "definition": "SGPT adalah enzim yang terutama terdapat di hati. Kadar yang meningkat membantu dokter menilai adanya kerusakan atau peradangan sel hati, misalnya akibat infeksi virus, lemak hati, atau obat tertentu.",
       "prep": [
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari olahraga berat dan alkohol sekitar 24 jam sebelum tes."
         },
         {
@@ -674,7 +674,7 @@ window.LAB_DEFAULTS = {
           "t": "Puasa mengikuti instruksi laboratorium sebelum pengambilan darah."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari alkohol sebelum tes dan beri tahu petugas obat yang sedang dikonsumsi."
         }
       ],
@@ -693,7 +693,7 @@ window.LAB_DEFAULTS = {
           "t": "Puasa mengikuti instruksi laboratorium sebelum pengambilan darah."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari alkohol sebelum tes dan beri tahu petugas obat yang sedang dikonsumsi."
         }
       ],
@@ -708,7 +708,7 @@ window.LAB_DEFAULTS = {
       "definition": "Ureum adalah sisa protein dari makanan yang disaring ginjal lalu dibuang lewat urine. Kadarnya membantu dokter menilai fungsi ginjal dan keseimbangan cairan tubuh.",
       "prep": [
         {
-          "m": "†",
+          "m": "!",
           "t": "Minum seperti biasa dan hindari dehidrasi atau diet sangat tinggi protein tepat sebelum tes."
         },
         {
@@ -727,7 +727,7 @@ window.LAB_DEFAULTS = {
       "definition": "Kreatinin adalah zat sisa dari otot yang disaring ginjal. Kadarnya di darah menjadi bahan utama untuk memperkirakan seberapa baik ginjal menyaring darah.",
       "prep": [
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari olahraga sangat berat dan daging matang porsi besar sekitar 24 jam sebelum tes."
         },
         {
@@ -760,7 +760,7 @@ window.LAB_DEFAULTS = {
       "definition": "Asam urat adalah zat hasil penguraian purin dari makanan dan sel tubuh yang dibuang ginjal. Kadar yang tinggi dalam jangka panjang berkaitan dengan nyeri sendi gout dan batu ginjal.",
       "prep": [
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari jeroan, makanan laut berlebih, dan alkohol sekitar 24 jam sebelum tes."
         },
         {
@@ -1035,7 +1035,7 @@ window.LAB_DEFAULTS = {
           "t": "Puasa 8–12 jam. Air putih tawar tetap boleh."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari makan sangat berlemak dan alkohol pada malam sebelum tes."
         }
       ],
@@ -1054,7 +1054,7 @@ window.LAB_DEFAULTS = {
           "t": "Puasa 8–12 jam. Air putih tawar tetap boleh."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari makan sangat berlemak dan alkohol pada malam sebelum tes."
         }
       ],
@@ -1073,7 +1073,7 @@ window.LAB_DEFAULTS = {
           "t": "Puasa 8–12 jam. Air putih tawar tetap boleh."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari makan sangat berlemak dan alkohol pada malam sebelum tes."
         }
       ],
@@ -1092,7 +1092,7 @@ window.LAB_DEFAULTS = {
           "t": "Puasa 8–12 jam. Air putih tawar tetap boleh."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari alkohol beberapa hari sebelum tes dan makan sangat berlemak pada malam sebelumnya."
         }
       ],
@@ -1266,7 +1266,7 @@ window.LAB_DEFAULTS = {
           "t": "Sampel urine pagi hari, ambil bagian tengah alur (midstream) setelah membersihkan area kemaluan."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Jangan minum berlebihan sesaat sebelum tes. Bila sedang menstruasi, tanyakan dulu ke petugas apakah perlu menunda."
         }
       ],
@@ -1534,7 +1534,7 @@ window.LAB_DEFAULTS = {
           "t": "Tidak ejakulasi selama 2–5 hari sebelum tes. Kumpulkan seluruh sampel ke wadah steril dari lab dan antar ke laboratorium segera, umumnya kurang dari 1 jam, sesuai petunjuk petugas."
         },
         {
-          "m": "†",
+          "m": "!",
           "t": "Hindari pelumas apa pun saat pengambilan sampel dan beri tahu petugas bila sampel tidak terkumpul lengkap."
         }
       ],

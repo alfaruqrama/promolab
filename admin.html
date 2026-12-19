@@ -225,7 +225,7 @@
         ['surface', 'Latar section'],
         ['border', 'Warna garis tepi']
       ];
-      const MARK_OPTIONS = [['', 'Tanpa penanda'], ['*', '* Puasa'], ['**', '** Sampel khusus'], ['***', '*** Tanya soal obat'], ['†', '† Pantangan lain']];
+      const MARK_OPTIONS = [['', 'Tanpa penanda'], ['*', '* Puasa'], ['**', '** Sampel khusus'], ['***', '*** Tanya soal obat'], ['!', '! Pantangan lain']];
 
       let tests = [];
       let users = [];
@@ -288,7 +288,7 @@
       async function loadTests() {
         try {
           const data = await api('/api/tests?all=1', { headers: authHeaders() });
-          tests = data.tests || [];
+          tests = (data.tests || []).map(function (t) { return Object.assign({}, t, { prep: (t.prep || []).map(function (p) { return p.m === '†' ? Object.assign({}, p, { m: '!' }) : p; }) }); });
           renderTestsTable();
         } catch (e) {
           toast(e.message);
