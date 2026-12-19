@@ -1610,13 +1610,13 @@ window.LAB_DEFAULTS = {
     "green": "#00875A",
     "greenHover": "#006E49",
     "greenTint": "#E6F5EF",
-    "blue": "#0052CC",
-    "blueTint": "#EAF2FF",
-    "orange": "#F59E0B",
-    "ink": "#0F172A",
-    "muted": "#475569",
-    "surface": "#F8FAFC",
-    "border": "#E2E8F0"
+    "blue": "#00A99D",
+    "blueTint": "#E6F8F5",
+    "orange": "#A8CF38",
+    "ink": "#142B46",
+    "muted": "#556A66",
+    "surface": "#F5F9F8",
+    "border": "#E1ECE9"
   },
   "promos": [
     {
