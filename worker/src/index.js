@@ -162,6 +162,70 @@ function normalizeTest(body) {
   };
 }
 
+function rowToPromo(r) {
+  let items = [];
+  try { items = JSON.parse(r.items || '[]'); } catch { items = []; }
+  if (!Array.isArray(items)) items = [];
+  return {
+    id: r.id,
+    name: r.name,
+    badge: r.badge || '',
+    price: r.price || '',
+    old: r.old || '',
+    items: items.map(String),
+    img: r.img || '',
+    sort_order: r.sort_order ?? 0,
+    active: r.active ? 1 : 0,
+    updated_at: r.updated_at || ''
+  };
+}
+
+function validatePromo(body) {
+  if (!body || typeof body !== 'object') return 'Body tidak valid';
+  const name = String(body.name ?? '').trim();
+  if (!name) return 'Nama paket wajib diisi';
+  if (name.length > 160) return 'Nama paket kepanjangan';
+  for (const [key, limit] of [['badge', 80], ['price', 80], ['old', 80], ['img', 500]]) {
+    if (body[key] != null && String(body[key]).length > limit) return key + ' kepanjangan';
+  }
+  if (body.items != null) {
+    if (!Array.isArray(body.items)) return 'Item harus berupa array';
+    if (body.items.length > 40) return 'Terlalu banyak item';
+    for (const it of body.items) {
+      if (typeof it !== 'string' || it.length > 200) return 'Item tidak valid';
+    }
+  }
+  return null;
+}
+
+function normalizePromo(body) {
+  return {
+    name: String(body.name).trim(),
+    badge: String(body.badge ?? '').trim(),
+    price: String(body.price ?? '').trim(),
+    old: String(body.old ?? '').trim(),
+    items: JSON.stringify((body.items || []).map((s) => String(s).trim()).filter(Boolean)),
+    img: String(body.img ?? '').trim(),
+    sort_order: Number.isFinite(Number(body.sort_order)) ? Math.trunc(Number(body.sort_order)) : 0,
+    active: body.active === 0 || body.active === false || body.active === '0' ? 0 : 1
+  };
+}
+
+const POSTER_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+const POSTER_PATH_PREFIX = '/api/poster/';
+
+function posterKeyFromImg(img) {
+  const s = String(img || '');
+  return s.startsWith(POSTER_PATH_PREFIX) ? s.slice(POSTER_PATH_PREFIX.length) : '';
+}
+
+async function deletePoster(env, img) {
+  const key = posterKeyFromImg(img);
+  if (key) {
+    try { await env.DB.prepare('DELETE FROM posters WHERE key = ?').bind(key).run(); } catch {}
+  }
+}
+
 async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -169,6 +233,17 @@ async function handle(request, env) {
   const headers = cors(request);
 
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers });
+
+  if (method === 'GET' && path.startsWith(POSTER_PATH_PREFIX)) {
+    const key = path.slice(POSTER_PATH_PREFIX.length);
+    if (!/^[A-Za-z0-9._-]+$/.test(key)) return json({ error: 'Not found' }, 404, headers);
+    const row = await env.DB.prepare('SELECT mime, data FROM posters WHERE key = ?').bind(key).first();
+    if (!row) return json({ error: 'Not found' }, 404, headers);
+    const out = new Headers(headers);
+    out.set('Content-Type', row.mime || 'application/octet-stream');
+    out.set('Cache-Control', 'public, max-age=31536000, immutable');
+    return new Response(new Uint8Array(row.data), { headers: out });
+  }
 
   if (method === 'GET' && path === '/api/tests') {
     const all = url.searchParams.get('all') === '1';
@@ -204,8 +279,85 @@ async function handle(request, env) {
     return json({ token: await signToken(env), user: user.trim().toLowerCase() || env.ADMIN_USER }, 200, headers);
   }
 
-  const authPaths = path.startsWith('/api/tests') || path.startsWith('/api/users') || path === '/api/theme';
-  if (authPaths && !(await verifyToken(request, env))) return json({ error: 'Unauthorized' }, 401, headers);
+  const publicPromos = method === 'GET' && path === '/api/promos' && url.searchParams.get('all') !== '1';
+  const authPaths = path.startsWith('/api/tests') || path.startsWith('/api/users') || path.startsWith('/api/promos') || path === '/api/theme';
+  if (authPaths && !publicPromos && !(await verifyToken(request, env))) return json({ error: 'Unauthorized' }, 401, headers);
+
+  if (method === 'GET' && path === '/api/promos') {
+    const all = url.searchParams.get('all') === '1';
+    const q = all
+      ? 'SELECT * FROM promos ORDER BY sort_order ASC, id ASC'
+      : 'SELECT * FROM promos WHERE active = 1 ORDER BY sort_order ASC, id ASC';
+    const { results } = await env.DB.prepare(q).all();
+    return json({ promos: results.map(rowToPromo) }, 200, headers);
+  }
+
+  if (method === 'POST' && path === '/api/promos/upload') {
+    let form;
+    try { form = await request.formData(); } catch { return json({ error: 'Upload tidak valid' }, 400, headers); }
+    const file = form.get('file');
+    if (!file || typeof file === 'string') return json({ error: 'File poster wajib dipilih' }, 400, headers);
+    const ext = POSTER_TYPES[file.type];
+    if (!ext) return json({ error: 'Format poster harus JPG, PNG, atau WebP' }, 400, headers);
+    if (file.size > 1.5 * 1024 * 1024) return json({ error: 'Ukuran poster maksimal 1,5 MB' }, 400, headers);
+    const rand = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
+    const key = 'p-' + Date.now() + '-' + rand + '.' + ext;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    await env.DB.prepare('INSERT INTO posters (key, mime, size, data) VALUES (?, ?, ?, ?)')
+      .bind(key, file.type, bytes.length, bytes).run();
+    return json({ path: POSTER_PATH_PREFIX + key }, 201, headers);
+  }
+
+  if (method === 'PUT' && path === '/api/promos/order') {
+    let body;
+    try { body = await request.json(); } catch { return json({ error: 'Body tidak valid' }, 400, headers); }
+    const ids = body && Array.isArray(body.ids) ? body.ids : null;
+    if (!ids || !ids.every((id) => Number.isInteger(id))) return json({ error: 'Urutan tidak valid' }, 400, headers);
+    const stmt = env.DB.prepare('UPDATE promos SET sort_order = ?, updated_at = datetime(\'now\') WHERE id = ?');
+    if (ids.length) await env.DB.batch(ids.map((id, i) => stmt.bind((i + 1) * 10, id)));
+    return json({ ok: true }, 200, headers);
+  }
+
+  if (method === 'POST' && path === '/api/promos') {
+    let body;
+    try { body = await request.json(); } catch { return json({ error: 'Body tidak valid' }, 400, headers); }
+    const err = validatePromo(body);
+    if (err) return json({ error: err }, 400, headers);
+    const p = normalizePromo(body);
+    const res = await env.DB.prepare(
+      'INSERT INTO promos (name, badge, price, old, items, img, sort_order, active, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime(\'now\'))'
+    ).bind(p.name, p.badge, p.price, p.old, p.items, p.img, p.sort_order, p.active).run();
+    const row = await env.DB.prepare('SELECT * FROM promos WHERE id = ?').bind(res.meta.last_row_id).first();
+    return json({ promo: rowToPromo(row) }, 201, headers);
+  }
+
+  const promoMatch = path.match(/^\/api\/promos\/(\d+)$/);
+  if (promoMatch) {
+    const id = Number(promoMatch[1]);
+    if (method === 'PUT') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Body tidak valid' }, 400, headers); }
+      const err = validatePromo(body);
+      if (err) return json({ error: err }, 400, headers);
+      const oldRow = await env.DB.prepare('SELECT * FROM promos WHERE id = ?').bind(id).first();
+      if (!oldRow) return json({ error: 'Promo tidak ditemukan' }, 404, headers);
+      const p = normalizePromo(body);
+      const res = await env.DB.prepare(
+        'UPDATE promos SET name = ?, badge = ?, price = ?, old = ?, items = ?, img = ?, sort_order = ?, active = ?, updated_at = datetime(\'now\') WHERE id = ?'
+      ).bind(p.name, p.badge, p.price, p.old, p.items, p.img, p.sort_order, p.active, id).run();
+      if (!res.meta.changes) return json({ error: 'Promo tidak ditemukan' }, 404, headers);
+      if (posterKeyFromImg(oldRow.img) && posterKeyFromImg(oldRow.img) !== posterKeyFromImg(p.img)) await deletePoster(env, oldRow.img);
+      const row = await env.DB.prepare('SELECT * FROM promos WHERE id = ?').bind(id).first();
+      return json({ promo: rowToPromo(row) }, 200, headers);
+    }
+    if (method === 'DELETE') {
+      const oldRow = await env.DB.prepare('SELECT * FROM promos WHERE id = ?').bind(id).first();
+      const res = await env.DB.prepare('DELETE FROM promos WHERE id = ?').bind(id).run();
+      if (!res.meta.changes) return json({ error: 'Promo tidak ditemukan' }, 404, headers);
+      if (oldRow) await deletePoster(env, oldRow.img);
+      return json({ ok: true }, 200, headers);
+    }
+  }
 
   if (method === 'GET' && path === '/api/users') {
     const { results } = await env.DB.prepare('SELECT id, username, created_at, updated_at FROM users ORDER BY id ASC').all();

@@ -539,9 +539,16 @@
       function renderPromos() {
         const grid = document.getElementById('promoGrid');
         if (!grid) return;
+        if (!state.promos.length) {
+          grid.innerHTML = '<p class="text-sm text-petro-muted">Belum ada promo aktif saat ini.</p>';
+          return;
+        }
         grid.innerHTML = state.promos.map(function (p) {
-          const img = p.img
-            ? '<div class="aspect-[4/5] bg-white overflow-hidden border-b border-petro-border"><img src="' + esc(/^(https?:|assets\/)/.test(p.img) ? p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800') + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-1" /></div>'
+          const src = p.img
+            ? (/^https?:/.test(p.img) || /^assets\//.test(p.img) ? p.img : /^\//.test(p.img) ? API_BASE + p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800')
+            : '';
+          const img = src
+            ? '<div class="aspect-[4/5] bg-white overflow-hidden border-b border-petro-border"><img src="' + esc(src) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-1" /></div>'
             : '';
           return '<article class="promo-card rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">' + img +
             '<div class="p-3.5 flex flex-col flex-1">' +
@@ -659,7 +666,8 @@
 
       Promise.all([
         fetch(API_BASE + '/api/tests').then(function (r) { if (!r.ok) throw new Error('tests'); return r.json(); }),
-        fetch(API_BASE + '/api/theme').then(function (r) { if (!r.ok) throw new Error('theme'); return r.json(); })
+        fetch(API_BASE + '/api/theme').then(function (r) { if (!r.ok) throw new Error('theme'); return r.json(); }),
+        fetch(API_BASE + '/api/promos').then(function (r) { if (!r.ok) throw new Error('promos'); return r.json(); }).catch(function () { return null; })
       ]).then(function (res) {
         if (res[0] && Array.isArray(res[0].tests)) {
           state.tests = res[0].tests.map(function (t) {
@@ -668,6 +676,10 @@
           renderLab();
         }
         if (res[1] && res[1].theme) applyTheme(res[1].theme);
+        if (res[2] && Array.isArray(res[2].promos)) {
+          state.promos = res[2].promos;
+          renderPromos();
+        }
       }).catch(function () {
         const srcNote = document.getElementById('labSourceNote');
         if (srcNote) srcNote.textContent = 'Data langsung dari server tidak tersedia; menampilkan data bawaan halaman.';

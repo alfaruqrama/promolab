@@ -63,6 +63,7 @@
   <section id="appView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
     <div class="flex flex-wrap gap-2 mb-6" role="tablist">
       <button type="button" data-tab="tests" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white">Tes Lab</button>
+      <button type="button" data-tab="promos" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Promo</button>
       <button type="button" data-tab="theme" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Warna UI</button>
       <button type="button" data-tab="users" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">User</button>
     </div>
@@ -138,6 +139,88 @@
               </tr>
             </thead>
             <tbody id="testsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="promosTab" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Paket Promo</h2>
+          <p id="promosCount" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="addPromoBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">+ Tambah Promo</button>
+      </div>
+
+      <div id="promoFormWrap" class="hidden bg-white rounded-2xl border border-slate-200 p-5 mb-6 shadow-sm">
+        <h3 id="promoFormTitle" class="text-base font-extrabold">Tambah Promo</h3>
+        <form id="promoForm" class="mt-4 space-y-4">
+          <input type="hidden" id="pfId" />
+          <input type="hidden" id="pfImg" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pfName" class="block text-xs font-bold text-slate-600 mb-1">Nama paket</label>
+              <input id="pfName" type="text" required maxlength="160" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label for="pfBadge" class="block text-xs font-bold text-slate-600 mb-1">Badge (opsional)</label>
+              <input id="pfBadge" type="text" maxlength="80" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label for="pfPrice" class="block text-xs font-bold text-slate-600 mb-1">Harga / teks harga</label>
+              <input id="pfPrice" type="text" maxlength="80" placeholder="Rp 419.000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm tabular-nums" />
+            </div>
+            <div>
+              <label for="pfOld" class="block text-xs font-bold text-slate-600 mb-1">Harga coret (opsional)</label>
+              <input id="pfOld" type="text" maxlength="80" placeholder="Rp 500.000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm tabular-nums" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="pfSort" class="block text-xs font-bold text-slate-600 mb-1">Urutan</label>
+                <input id="pfSort" type="number" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm tabular-nums" />
+              </div>
+              <div class="flex items-end pb-1.5">
+                <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700">
+                  <input id="pfActive" type="checkbox" checked class="w-4 h-4 accent-emerald-600" /> Tampil di halaman
+                </label>
+              </div>
+            </div>
+            <div>
+              <label for="pfFile" class="block text-xs font-bold text-slate-600 mb-1">Upload poster</label>
+              <input id="pfFile" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-slate-100 file:text-xs file:font-bold file:text-slate-700 hover:file:bg-slate-200" />
+              <p id="pfFileHint" class="mt-1 text-[11px] text-slate-500">JPG/PNG/WebP, otomatis dikompres. Maks 1,5 MB.</p>
+            </div>
+          </div>
+          <div>
+            <label for="pfItems" class="block text-xs font-bold text-slate-600 mb-1">Item paket (satu per baris)</label>
+            <textarea id="pfItems" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+          </div>
+          <div id="pfPreviewWrap" class="hidden">
+            <p class="text-xs font-bold text-slate-600 mb-1.5">Poster</p>
+            <img id="pfPreview" alt="Preview poster" class="h-44 w-auto max-w-full rounded-xl border border-slate-200 object-contain bg-white" />
+          </div>
+          <p id="promoFormError" class="hidden text-xs font-semibold text-red-600"></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" id="promoSubmitBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Simpan</button>
+            <button type="button" id="promoCancelBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-100">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-4 py-3 font-bold">Urutan</th>
+                <th class="px-4 py-3 font-bold">Poster</th>
+                <th class="px-4 py-3 font-bold">Paket</th>
+                <th class="px-4 py-3 font-bold">Status</th>
+                <th class="px-4 py-3 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="promosTbody"></tbody>
           </table>
         </div>
       </div>
@@ -229,6 +312,7 @@
 
       let tests = [];
       let users = [];
+      let promos = [];
       let themeInputs = {};
 
       function esc(v) {
@@ -280,6 +364,7 @@
         document.getElementById('appView').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
         loadTests();
+        loadPromos();
         renderThemeForm();
         loadTheme();
         loadUsers();
@@ -409,6 +494,239 @@
         } catch (e) {
           errEl.textContent = e.message;
           errEl.classList.remove('hidden');
+        }
+      });
+
+      function promoImgSrc(img) {
+        if (!img) return '';
+        if (/^(https?:|blob:|data:)/.test(img) || /^assets\//.test(img)) return img;
+        if (/^\//.test(img)) return API_BASE + img;
+        return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(img) + '&sz=w400';
+      }
+
+      async function loadPromos() {
+        try {
+          const data = await api('/api/promos?all=1', { headers: authHeaders() });
+          promos = data.promos || [];
+          renderPromosTable();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      function renderPromosTable() {
+        const tbody = document.getElementById('promosTbody');
+        document.getElementById('promosCount').textContent = promos.length + ' paket; ' + promos.filter(function (p) { return p.active; }).length + ' tampil di halaman.';
+        if (!promos.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-sm text-slate-500">Belum ada paket promo.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = promos.map(function (p, i) {
+          const thumb = p.img
+            ? '<img src="' + esc(promoImgSrc(p.img)) + '" alt="" class="h-16 w-14 object-contain rounded-lg border border-slate-200 bg-white" />'
+            : '<span class="text-xs text-slate-400">-</span>';
+          const upDis = i === 0 ? ' disabled' : '';
+          const downDis = i === promos.length - 1 ? ' disabled' : '';
+          return '<tr class="border-t border-slate-100 align-middle">' +
+            '<td class="px-4 py-3 whitespace-nowrap">' +
+              '<span class="inline-flex items-center gap-1">' +
+                '<button type="button" data-pup="' + p.id + '"' + upDis + ' class="w-7 h-7 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Naikkan urutan">&#8593;</button>' +
+                '<button type="button" data-pdown="' + p.id + '"' + downDis + ' class="w-7 h-7 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Turunkan urutan">&#8595;</button>' +
+                '<span class="ml-1 text-xs tabular-nums text-slate-500">' + esc(p.sort_order) + '</span>' +
+              '</span>' +
+            '</td>' +
+            '<td class="px-4 py-3">' + thumb + '</td>' +
+            '<td class="px-4 py-3"><p class="font-bold text-slate-900">' + esc(p.name) + '</p>' +
+              (p.badge ? '<p class="mt-0.5 inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">' + esc(p.badge) + '</p>' : '') +
+              '<p class="mt-1 text-xs text-slate-500 tabular-nums">' + esc(p.price) + (p.old ? ' <span class="line-through">' + esc(p.old) + '</span>' : '') + '</p>' +
+              '<p class="mt-0.5 text-[11px] text-slate-400">' + (p.items || []).length + ' item</p>' +
+            '</td>' +
+            '<td class="px-4 py-3"><button type="button" data-ptoggle="' + p.id + '" class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (p.active ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-100 text-slate-500 hover:bg-slate-200') + '">' + (p.active ? 'Tampil' : 'Disembunyikan') + '</button></td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" data-pedit="' + p.id + '" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100">Edit</button> <button type="button" data-pdel="' + p.id + '" class="px-2.5 py-1.5 rounded-lg border border-red-200 text-xs font-bold text-red-600 hover:bg-red-50">Hapus</button></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function promoPayload(p) {
+        return {
+          name: p.name,
+          badge: p.badge || '',
+          price: p.price || '',
+          old: p.old || '',
+          items: p.items || [],
+          img: p.img || '',
+          sort_order: p.sort_order || 0,
+          active: p.active ? 1 : 0
+        };
+      }
+
+      function openPromoForm(p) {
+        const wrap = document.getElementById('promoFormWrap');
+        wrap.classList.remove('hidden');
+        document.getElementById('promoFormTitle').textContent = p ? 'Edit Promo' : 'Tambah Promo';
+        document.getElementById('pfId').value = p ? p.id : '';
+        document.getElementById('pfImg').value = p ? (p.img || '') : '';
+        document.getElementById('pfName').value = p ? p.name : '';
+        document.getElementById('pfBadge').value = p ? (p.badge || '') : '';
+        document.getElementById('pfPrice').value = p ? (p.price || '') : '';
+        document.getElementById('pfOld').value = p ? (p.old || '') : '';
+        document.getElementById('pfItems').value = p ? (p.items || []).join('\n') : '';
+        document.getElementById('pfSort').value = p ? p.sort_order : (promos.length ? Math.max.apply(null, promos.map(function (x) { return x.sort_order || 0; })) + 10 : 10);
+        document.getElementById('pfActive').checked = p ? !!p.active : true;
+        document.getElementById('pfFile').value = '';
+        setPromoPreview(p ? p.img : '');
+        document.getElementById('promoFormError').classList.add('hidden');
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function setPromoPreview(img) {
+        const wrap = document.getElementById('pfPreviewWrap');
+        const el = document.getElementById('pfPreview');
+        if (img) {
+          el.src = promoImgSrc(img);
+          wrap.classList.remove('hidden');
+        } else {
+          el.removeAttribute('src');
+          wrap.classList.add('hidden');
+        }
+      }
+
+      function closePromoForm() {
+        document.getElementById('promoFormWrap').classList.add('hidden');
+      }
+
+      function compressPoster(file) {
+        return new Promise(function (resolve, reject) {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = function () {
+            const max = 1000;
+            const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (blob) {
+              if (!blob) { reject(new Error('Gagal memproses gambar')); return; }
+              resolve(blob);
+            }, 'image/jpeg', 0.82);
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Gambar tidak bisa dibaca')); };
+          img.src = url;
+        });
+      }
+
+      async function uploadPoster(file) {
+        const blob = await compressPoster(file);
+        if (blob.size > 1.5 * 1024 * 1024) throw new Error('Ukuran poster masih di atas 1,5 MB setelah dikompres');
+        const fd = new FormData();
+        fd.append('file', blob, 'poster.jpg');
+        const res = await fetch(API_BASE + '/api/promos/upload', { method: 'POST', headers: authHeaders(), body: fd });
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (res.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          showLogin();
+          throw new Error('Sesi habis. Silakan masuk kembali.');
+        }
+        if (!res.ok) throw new Error((data && data.error) || ('Gagal upload (' + res.status + ')'));
+        return data.path;
+      }
+
+      document.getElementById('addPromoBtn').addEventListener('click', function () { openPromoForm(null); });
+      document.getElementById('promoCancelBtn').addEventListener('click', closePromoForm);
+      document.getElementById('pfFile').addEventListener('change', function () {
+        const file = this.files && this.files[0];
+        if (!file) { setPromoPreview(document.getElementById('pfImg').value); return; }
+        setPromoPreview(URL.createObjectURL(file));
+      });
+
+      document.getElementById('promosTbody').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('button');
+        if (!btn) return;
+        const t = btn.getAttribute('data-ptoggle');
+        const editId = btn.getAttribute('data-pedit');
+        const delId = btn.getAttribute('data-pdel');
+        const upId = btn.getAttribute('data-pup');
+        const downId = btn.getAttribute('data-pdown');
+        if (editId) {
+          const p = promos.find(function (x) { return x.id === Number(editId); });
+          if (p) openPromoForm(p);
+          return;
+        }
+        if (t) {
+          const p = promos.find(function (x) { return x.id === Number(t); });
+          if (!p) return;
+          const payload = promoPayload(p);
+          payload.active = p.active ? 0 : 1;
+          api('/api/promos/' + p.id, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) })
+            .then(function () { toast(payload.active ? 'Promo ditampilkan.' : 'Promo disembunyikan.'); loadPromos(); })
+            .catch(function (e) { toast(e.message); });
+          return;
+        }
+        if (delId) {
+          const p = promos.find(function (x) { return x.id === Number(delId); });
+          if (!p) return;
+          if (!window.confirm('Hapus promo "' + p.name + '"? Tindakan ini tidak bisa dibatalkan.')) return;
+          api('/api/promos/' + p.id, { method: 'DELETE', headers: authHeaders() })
+            .then(function () { toast('Promo dihapus.'); loadPromos(); })
+            .catch(function (e) { toast(e.message); });
+          return;
+        }
+        if (upId || downId) {
+          const id = Number(upId || downId);
+          const i = promos.findIndex(function (x) { return x.id === id; });
+          const j = upId ? i - 1 : i + 1;
+          if (i < 0 || j < 0 || j >= promos.length) return;
+          const next = promos.slice();
+          const tmp = next[i]; next[i] = next[j]; next[j] = tmp;
+          api('/api/promos/order', { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ ids: next.map(function (x) { return x.id; }) }) })
+            .then(function () { toast('Urutan disimpan.'); loadPromos(); })
+            .catch(function (e) { toast(e.message); });
+        }
+      });
+
+      document.getElementById('promoForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const errEl = document.getElementById('promoFormError');
+        errEl.classList.add('hidden');
+        const btn = document.getElementById('promoSubmitBtn');
+        btn.disabled = true;
+        try {
+          let img = document.getElementById('pfImg').value;
+          const file = document.getElementById('pfFile').files && document.getElementById('pfFile').files[0];
+          if (file) img = await uploadPoster(file);
+          const payload = {
+            name: document.getElementById('pfName').value.trim(),
+            badge: document.getElementById('pfBadge').value.trim(),
+            price: document.getElementById('pfPrice').value.trim(),
+            old: document.getElementById('pfOld').value.trim(),
+            items: document.getElementById('pfItems').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean),
+            img: img,
+            sort_order: Number(document.getElementById('pfSort').value || 0),
+            active: document.getElementById('pfActive').checked ? 1 : 0
+          };
+          const id = document.getElementById('pfId').value;
+          if (id) {
+            await api('/api/promos/' + id, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+            toast('Promo diperbarui.');
+          } else {
+            await api('/api/promos', { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+            toast('Promo ditambahkan.');
+          }
+          closePromoForm();
+          loadPromos();
+        } catch (e) {
+          errEl.textContent = e.message;
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
         }
       });
 
@@ -617,6 +935,7 @@
             b.classList.toggle('text-slate-700', !active);
           });
           document.getElementById('testsTab').classList.toggle('hidden', tab !== 'tests');
+          document.getElementById('promosTab').classList.toggle('hidden', tab !== 'promos');
           document.getElementById('themeTab').classList.toggle('hidden', tab !== 'theme');
           document.getElementById('usersTab').classList.toggle('hidden', tab !== 'users');
         });
