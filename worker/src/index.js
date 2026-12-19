@@ -86,7 +86,8 @@ function validateUser(body, requirePass) {
   if (!/^[a-z0-9._-]{3,40}$/.test(username)) return 'User 3-40 karakter: huruf kecil, angka, titik, garis bawah, atau strip';
   if (requirePass || body.pass) {
     const pass = String(body.pass ?? '');
-    if (pass.length < 8 || pass.length > 200) return 'Password minimal 8 karakter';
+    if (requirePass && !pass.length) return 'Password wajib diisi';
+    if (pass.length > 200) return 'Password maksimal 200 karakter';
   }
   return null;
 }

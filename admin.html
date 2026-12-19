@@ -175,8 +175,8 @@
             </div>
             <div>
               <label for="ufPass" class="block text-xs font-bold text-slate-600 mb-1">Password</label>
-              <input id="ufPass" type="password" minlength="8" maxlength="200" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-              <p id="ufPassHint" class="mt-1 text-[11px] text-slate-500">Minimal 8 karakter.</p>
+              <input id="ufPass" type="password" maxlength="200" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+              <p id="ufPassHint" class="mt-1 text-[11px] text-slate-500">Bebas, tanpa syarat minimal.</p>
             </div>
           </div>
           <p id="userFormError" class="hidden text-xs font-semibold text-red-600"></p>
@@ -551,7 +551,7 @@
         document.getElementById('ufUsername').value = user ? user.username : '';
         document.getElementById('ufPass').value = '';
         document.getElementById('ufPass').required = !user;
-        document.getElementById('ufPassHint').textContent = user ? 'Kosongkan bila password tidak diubah.' : 'Minimal 8 karakter.';
+        document.getElementById('ufPassHint').textContent = user ? 'Kosongkan bila password tidak diubah.' : 'Bebas, tanpa syarat minimal.';
         document.getElementById('userFormError').classList.add('hidden');
         wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
