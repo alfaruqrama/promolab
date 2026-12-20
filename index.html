@@ -551,7 +551,7 @@
         }
         grid.innerHTML = state.promos.map(function (p) {
           const src = p.img
-            ? (/^https?:/.test(p.img) || /^assets\\//.test(p.img) ? p.img : /^\\//.test(p.img) ? API_BASE + p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800')
+            ? (/^(https?:|assets\/)/.test(p.img) ? p.img : /^\//.test(p.img) ? API_BASE + p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800')
             : '';
           const img = src
             ? '<div class="aspect-[4/5] bg-white overflow-hidden border-b border-petro-border"><button type="button" data-poster="' + p.id + '" class="block w-full h-full" aria-label="Perbesar poster ' + esc(p.name) + '"><img src="' + esc(src) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-1 cursor-zoom-in" /></button></div>'
@@ -617,7 +617,9 @@
       function switchTab(id, opts) {
         if (TAB_IDS.indexOf(id) === -1) id = 'beranda';
         document.querySelectorAll('[data-tab-panel]').forEach(function (panel) {
-          panel.classList.toggle('hidden', panel.getAttribute('data-tab-panel') !== id);
+          const attr = panel.getAttribute('data-tab-panel');
+          if (attr === id) panel.classList.remove('hidden');
+          else panel.classList.add('hidden');
         });
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
           const on = btn.getAttribute('data-tab') === id;
