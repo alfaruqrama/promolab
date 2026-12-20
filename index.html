@@ -408,6 +408,15 @@
     </div>
   </div>
 
+  <!-- MODAL POSTER PROMO -->
+  <div id="posterModal" class="fixed inset-0 z-50 hidden bg-petro-ink/85 p-4 items-center justify-center">
+    <button type="button" id="posterClose" aria-label="Tutup poster" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-petro-ink text-xl font-bold leading-none hover:bg-white">×</button>
+    <figure class="max-w-4xl max-h-[92vh] flex flex-col items-center gap-3">
+      <img id="posterImg" alt="" class="max-h-[82vh] max-w-full object-contain rounded-xl bg-white shadow-2xl" />
+      <figcaption id="posterCaption" class="text-white text-sm font-bold text-center"></figcaption>
+    </figure>
+  </div>
+
   <script>
     (function () {
       const DEFAULTS = window.LAB_DEFAULTS || { groups: [], marks: {}, tests: [], theme: {}, promos: [] };
@@ -542,10 +551,10 @@
         }
         grid.innerHTML = state.promos.map(function (p) {
           const src = p.img
-            ? (/^https?:/.test(p.img) || /^assets\//.test(p.img) ? p.img : /^\//.test(p.img) ? API_BASE + p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800')
+            ? (/^https?:/.test(p.img) || /^assets\\//.test(p.img) ? p.img : /^\\//.test(p.img) ? API_BASE + p.img : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.img) + '&sz=w800')
             : '';
           const img = src
-            ? '<div class="aspect-[4/5] bg-white overflow-hidden border-b border-petro-border"><img src="' + esc(src) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-1" /></div>'
+            ? '<div class="aspect-[4/5] bg-white overflow-hidden border-b border-petro-border"><button type="button" data-poster="' + p.id + '" class="block w-full h-full" aria-label="Perbesar poster ' + esc(p.name) + '"><img src="' + esc(src) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-1 cursor-zoom-in" /></button></div>'
             : '';
           return '<article class="promo-card rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">' + img +
             '<div class="p-3.5 flex flex-col flex-1">' +
@@ -564,6 +573,31 @@
           '</article>';
         }).join('');
       }
+
+      const posterModal = document.getElementById('posterModal');
+      function closePoster() {
+        posterModal.classList.add('hidden');
+        posterModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+      function openPoster(src, name) {
+        document.getElementById('posterImg').src = src;
+        document.getElementById('posterImg').alt = 'Poster ' + name;
+        document.getElementById('posterCaption').textContent = name;
+        posterModal.classList.remove('hidden');
+        posterModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+      document.getElementById('promoGrid').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-poster]');
+        if (!btn) return;
+        const p = state.promos.find(function (x) { return x.id === Number(btn.getAttribute('data-poster')); });
+        const img = btn.querySelector('img');
+        if (p && img) openPoster(img.src, p.name);
+      });
+      document.getElementById('posterClose').addEventListener('click', closePoster);
+      posterModal.addEventListener('click', function (ev) { if (ev.target === posterModal) closePoster(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !posterModal.classList.contains('hidden')) closePoster(); });
 
       function renderFaq() {
         const el = document.getElementById('faqList');
